@@ -12,13 +12,14 @@
     s1: 'S1', s2: 'S2', s3: 'S3', s4: 'S4', s5: 'S5', s6: 'S6', s7: 'S7', s8: 'S8', s9: 'S9', s10: 'S10', s11: 'S11',
     sp: 'SP', web: '配信', sorezore: 'それぞれ', movie: '劇映画',
   };
+  const KANJI_NUM = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五'];
   const MAP_VIEWS = {
     tokyo: [[35.57, 139.56], [35.80, 139.92]],
     kanto: [[34.95, 138.85], [36.45, 140.75]],
     japan: [[26.0, 127.5], [45.0, 145.5]],
   };
 
-  const state = { series: 'all', genre: 'all', pref: 'all', openOnly: false, q: '' };
+  const state = { series: 'all', genre: 'all', pref: 'all', openOnly: false, q: '', sort: 'asc' };
   let DATA = null;
   let GENRE_NAME = {};
   let map = null;
@@ -137,7 +138,7 @@
         ${showPlace ? `<p class="slip__place"><em>${esc(placeOf(s))}</em>${esc(s.area)}</p>` : ''}
         ${s.dishes.length ? `<div class="slip__table"><p class="slip__th"><span>品名</span><span>数量</span></p>${dishList(s.dishes, limit)}</div>` : ''}
         <div class="slip__shop">
-          <p class="slip__shopname">${esc(s.name)}${shopNote(s)}</p>
+          <p class="slip__shopname"><span class="slip__shopnm">${esc(s.name)}</span>${shopNote(s)}</p>
           ${hanko(s)}
         </div>`;
     });
@@ -162,6 +163,7 @@
         ${sideHTML}
         <footer class="slip__foot">
           <span class="slip__no">No.${String(idx + 1).padStart(4, '0')}</span>
+          <span class="slip__guests">1名様</span>
           <span class="slip__genre">${esc(GENRE_NAME[e.genre] || '')}</span>
           <button type="button" class="slip__mapbtn" data-goto="${esc(geoKey(target))}">地図で見る</button>
         </footer>
@@ -170,6 +172,7 @@
 
   function renderLedger() {
     const list = DATA.episodes.filter((e) => matches(e));
+    if (state.sort === 'desc') list.reverse();
     const order = new Map(DATA.episodes.map((e, i) => [e.id, i]));
     $('#slips').innerHTML = list.map((e) => slipHTML(e, order.get(e.id))).join('');
     $('#resultCount').textContent = list.length;
@@ -224,6 +227,8 @@
       `<optgroup label="国内">${domestic.map((p) => `<option value="${esc(p)}">${esc(p)}（${prefs[p]}）</option>`).join('')}</optgroup>` +
       `<optgroup label="海外">${abroad.map((p) => `<option value="${esc(p)}">${esc(p)}（${prefs[p]}）</option>`).join('')}</optgroup>`);
     $('#pref').addEventListener('change', (ev) => { state.pref = ev.target.value; renderLedger(); });
+    $('#sort').addEventListener('change', (ev) => { state.sort = ev.target.value; renderLedger(); });
+    $$('[data-pick]').forEach((b) => b.addEventListener('click', pickOne));
     $('#openOnly').addEventListener('change', (ev) => { state.openOnly = ev.target.checked; renderLedger(); });
 
     let t = 0;
@@ -352,21 +357,33 @@
     }, reducedMotion ? 0 : 450);
   }
 
+  function resetFilters() {
+    Object.assign(state, { series: 'all', genre: 'all', pref: 'all', openOnly: false, q: '' });
+    $('#q').value = ''; $('#pref').value = 'all'; $('#openOnly').checked = false;
+    $$('#seriesTabs .tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.series === 'all')));
+  }
+
   function showSlip(id) {
     let el = document.getElementById(`slip-${id}`);
     if (!el) {
-      Object.assign(state, { series: 'all', genre: 'all', pref: 'all', openOnly: false, q: '' });
-      $('#q').value = ''; $('#pref').value = 'all'; $('#openOnly').checked = false;
-      $$('#seriesTabs .tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.series === 'all')));
+      resetFilters();
       renderLedger();
       el = document.getElementById(`slip-${id}`);
     }
     if (!el) return;
     el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
     // 目印に、少しのあいだ枠線を付ける
-    el.style.outline = '3px solid var(--lamp)';
-    el.style.outlineOffset = '4px';
-    setTimeout(() => { el.style.outline = ''; el.style.outlineOffset = ''; }, 2400);
+    el.classList.remove('is-picked'); void el.offsetWidth; el.classList.add('is-picked');
+    setTimeout(() => el.classList.remove('is-picked'), 2600);
+  }
+
+  // 「今夜の一軒」：いまも営業している店の回から一枚引く
+  function pickOne() {
+    const pool = DATA.episodes.filter((e) => mains(e).some((s) => s.status === 'open'));
+    let e;
+    do { e = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && e.id === pickOne.last);
+    pickOne.last = e.id;
+    showSlip(e.id);
   }
 
   // ------------------------------------------------------------------
@@ -388,14 +405,27 @@
       genres.set(e.genre, (genres.get(e.genre) || 0) + 1);
     });
 
+    // 品書きの短冊：上位3つは朱の「おすすめ」札
     const top = [...towns.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
-    const max = top[0][1];
-    $('#townRank').innerHTML = top.map(([k, n]) => {
+    $('#townRank').innerHTML = top.map(([k, n], i) => {
       const [p, m] = k.split('|');
-      return `<li><p class="rank__name">${esc(m)}<small>${esc(p)}</small></p>
-        <span class="rank__bar"><i style="width:${(n / max) * 100}%"></i></span>
-        <span class="rank__num">${n}<i>回</i></span></li>`;
+      return `<li class="tz${i < 3 ? ' tz--red' : ''}">
+        <button type="button" class="tz__btn" data-town="${esc(m)}" aria-label="${esc(m)}（${esc(p)}）${n}回。この街の伝票を見る">
+          <span class="tz__rank">${KANJI_NUM[i + 1]}</span>
+          <span class="tz__name">${esc(m)}</span>
+          <span class="tz__pref">${esc(p.replace(/[都府県]$/, ''))}</span>
+          <span class="tz__num"><span class="tcy">${n}</span>回</span>
+        </button></li>`;
     }).join('');
+    $('#townRank').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-town]');
+      if (!b) return;
+      resetFilters();
+      state.q = b.dataset.town;
+      $('#q').value = state.q;
+      renderLedger();
+      $('#ledger').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
 
     $('#prefRank').innerHTML = [...prefs.entries()].sort((a, b) => b[1] - a[1])
       .map(([p, n]) => `<li class="${/[都道府県]$/.test(p) ? '' : 'is-abroad'}">${esc(p)}<b>${n}</b></li>`).join('');

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#15120e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -27,9 +27,10 @@
 
   <header class="hero" id="top">
     <div class="hero__street" aria-hidden="true">
-      <span class="lantern" style="--x:7%;--y:0%;--s:1.3"></span>
-      <span class="lantern" style="--x:86%;--y:0%;--s:1.3"></span>
-      <span class="hero__noren"></span>
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/img/street-sm.webp">
+        <img src="assets/img/street.webp" width="2400" height="1281" alt="" decoding="async" fetchpriority="high">
+      </picture>
     </div>
 
     <div class="hero__frame" id="heroFrame">
@@ -43,8 +44,20 @@
   </header>
 
   <main>
-    <!-- 数字の帯 -->
-    <section class="stats" id="stats" aria-label="伝票帳の集計">
+    <!-- はじめに＋お会計 -->
+    <section class="intro" id="stats" aria-label="この伝票帳について">
+      <div class="intro__text">
+        <p class="intro__lead">商談が終わると、<br>腹が減る。</p>
+        <p>
+          輸入雑貨の商売で、今日も知らない街を歩く。用事を済ませたあと、ふと入った店で、ひとりで食べる。
+          ドラマ「孤独のグルメ」で井之頭五郎が入った店と頼んだものを、一話につき一枚の伝票に書き留めました。
+        </p>
+        <p>
+          Season1の門前仲町の焼鳥屋から、劇映画のパリと五島列島まで。閉店した店には判子を押してあります。
+        </p>
+        <button type="button" class="pickbtn" data-pick>今夜の一軒を引く<span aria-hidden="true">→</span></button>
+        <p class="intro__hint">いまも営業している店の回から、一枚選んで台帳を開きます。</p>
+      </div>
       <div class="receipt">
         <p class="receipt__title">お会計<span>（2026年11月までの放送分）</span></p>
         <dl class="receipt__rows">
@@ -55,6 +68,7 @@
           <div><dt>海外</dt><dd><b data-stat="countries">0</b>か国</dd></div>
           <div class="is-closed"><dt>うち閉店・移転</dt><dd><b data-stat="closed">0</b>軒</dd></div>
         </dl>
+        <p class="receipt__guests"><span>お客様</span><b>1</b>名</p>
         <p class="receipt__note">Season1〜11、スペシャル、配信オリジナル、『それぞれの孤独のグルメ』、劇映画</p>
       </div>
     </section>
@@ -107,6 +121,13 @@
             <option value="all">すべて</option>
           </select>
         </label>
+        <label class="select">
+          <span class="select__label">並び順</span>
+          <select id="sort" aria-label="伝票の並び順">
+            <option value="asc">放送が古い順</option>
+            <option value="desc">放送が新しい順</option>
+          </select>
+        </label>
         <label class="toggle">
           <input type="checkbox" id="openOnly">
           <span class="toggle__ui" aria-hidden="true"></span>
@@ -115,7 +136,10 @@
       </div>
       <div class="chips" role="group" aria-label="料理ジャンル" id="genreChips"></div>
 
-      <p class="ledger__result" aria-live="polite"><b id="resultCount">0</b> 枚の伝票</p>
+      <div class="ledger__bar">
+        <p class="ledger__result" aria-live="polite"><b id="resultCount">0</b> 枚の伝票</p>
+        <button type="button" class="pickbtn pickbtn--small" data-pick>おまかせで一枚</button>
+      </div>
       <div class="ledger__grid" id="slips"></div>
       <p class="ledger__empty" id="empty" hidden>
         ……該当する店が、ない。<br>
@@ -127,13 +151,17 @@
     <section class="section towns" id="towns">
       <header class="section__head">
         <h2 class="section__title">よく腹が減る街</h2>
-        <p class="section__lead">五郎が食事をした回数を、市区町村ごとに数えました。</p>
+        <p class="section__lead">五郎が食事をした回数を、市区町村ごとに数えて品書きにしました。札を押すと、その街の伝票が開きます。</p>
       </header>
+      <div class="menuboard">
+        <ol class="tanzaku" id="townRank" aria-label="食事をした回数が多い市区町村"></ol>
+      </div>
       <div class="towns__body">
-        <ol class="rank" id="townRank"></ol>
         <div class="towns__side">
           <h3 class="towns__subtitle">都道府県別</h3>
           <ul class="prefs" id="prefRank"></ul>
+        </div>
+        <div class="towns__side">
           <h3 class="towns__subtitle">料理ジャンル</h3>
           <ul class="genres" id="genreRank"></ul>
         </div>
