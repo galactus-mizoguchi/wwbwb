@@ -6,8 +6,9 @@ const nextCtx = nextCanvas.getContext('2d');
 const scoreElement = document.getElementById('score');
 const startBtn = document.getElementById('start-btn');
 
-ctx.scale(20, 20);
-nextCtx.scale(20, 20);
+// 高解像度の画面でもぼやけないよう、canvasは表示サイズの2倍で描画する
+ctx.scale(40, 40);
+nextCtx.scale(40, 40);
 
 // Game Constants
 const COLS = 12;
@@ -102,7 +103,8 @@ function createPiece(type) {
 
 function getRandomPiece() {
     const pieces = 'ILJOTSZ';
-    return createPiece(pieces[pieces.length * Math.random() | 0]);
+    // 回転は配列を直接書き換えるため、定義元ではなくコピーを渡す
+    return createPiece(pieces[pieces.length * Math.random() | 0]).map(row => [...row]);
 }
 
 function drawMatrix(matrix, offset, context = ctx) {
@@ -126,7 +128,27 @@ function draw() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     drawMatrix(board, { x: 0, y: 0 });
-    drawMatrix(player.matrix, player.pos);
+    if (player.matrix) {
+        drawMatrix(player.matrix, player.pos);
+    }
+
+    if (isGameOver) {
+        drawOverlay(['GAME', 'OVER']);
+    } else if (isPaused) {
+        drawOverlay(['PAUSE']);
+    }
+}
+
+function drawOverlay(lines) {
+    ctx.fillStyle = 'rgba(0,0,0,0.75)';
+    ctx.fillRect(0, 0, COLS, ROWS);
+
+    ctx.fillStyle = '#fff';
+    ctx.font = '2px Arial'; // Scaled font size
+    ctx.textAlign = 'center';
+    lines.forEach((line, i) => {
+        ctx.fillText(line, COLS / 2, 10 + i * 2.2);
+    });
 }
 
 function drawNext() {
@@ -184,14 +206,19 @@ function collide(arena, player) {
     return false;
 }
 
+// 次のピースを出す前にラインを消す(消せる場面でゲームオーバーにしないため)
+function lockPiece() {
+    merge(board, player);
+    arenaSweep();
+    updateScore();
+    playerReset();
+}
+
 function playerDrop() {
     player.pos.y++;
     if (collide(board, player)) {
         player.pos.y--;
-        merge(board, player);
-        playerReset();
-        arenaSweep();
-        updateScore();
+        lockPiece();
     }
     dropCounter = 0;
 }
@@ -201,10 +228,7 @@ function playerHardDrop() {
         player.pos.y++;
     }
     player.pos.y--; // Back up one step
-    merge(board, player);
-    playerReset();
-    arenaSweep();
-    updateScore();
+    lockPiece();
     dropCounter = 0;
 }
 
@@ -245,15 +269,7 @@ function playerReset() {
     if (collide(board, player)) {
         isGameOver = true;
         cancelAnimationFrame(animationId);
-        // Show Game Over overlay or message
-        ctx.fillStyle = 'rgba(0,0,0,0.75)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#fff';
-        ctx.font = '2px Arial'; // Scaled font size
-        ctx.fillText('GAME', 3.5, 9);
-        ctx.fillText('OVER', 3.5, 11);
-
+        draw();
         startBtn.textContent = 'RESTART';
     }
 }
@@ -299,69 +315,125 @@ function update(time = 0) {
     animationId = requestAnimationFrame(update);
 }
 
+// 経過時間を測り直してからループを始める(停止中の時間を落下に数えない)
+function startLoop() {
+    cancelAnimationFrame(animationId);
+    lastTime = performance.now();
+    dropCounter = 0;
+    startBtn.textContent = 'PAUSE';
+    update(lastTime);
+}
+
+function togglePause() {
+    isPaused = !isPaused;
+    if (isPaused) {
+        cancelAnimationFrame(animationId);
+        startBtn.textContent = 'RESUME';
+        draw();
+    } else {
+        startLoop();
+    }
+}
+
+function isPlaying() {
+    return player.matrix !== null && !isPaused && !isGameOver;
+}
+
+const ACTIONS = {
+    left: () => playerMove(-1),
+    right: () => playerMove(1),
+    down: playerDrop,
+    rotate: () => playerRotate(1),
+    rotateBack: () => playerRotate(-1),
+    drop: playerHardDrop,
+};
+
+const KEY_ACTIONS = {
+    ArrowLeft: 'left',
+    ArrowRight: 'right',
+    ArrowDown: 'down',
+    ArrowUp: 'rotate',
+    KeyW: 'rotate',
+    KeyQ: 'rotateBack',
+    Space: 'drop',
+};
+
 document.addEventListener('keydown', event => {
-    if (isGameOver) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
 
     if (event.code === 'KeyP') {
-        if (isPaused) {
-            isPaused = false;
-            update();
-            startBtn.innerText = 'PAUSE'; // Or Playing...
-        } else {
-            isPaused = true;
-            cancelAnimationFrame(animationId);
-            ctx.fillStyle = 'rgba(0,0,0,0.5)';
-            ctx.fillRect(0, 0, canvas.width / 20, canvas.height / 20); // Scaled
-
-            // Draw Pause text manually because scaling might be tricky for pure text centering without helper
-            startBtn.innerText = 'RESUME';
-        }
+        if (player.matrix && !isGameOver && !event.repeat) togglePause();
         return;
     }
 
-    if (isPaused) return;
+    const action = KEY_ACTIONS[event.code];
+    if (!action || !isPlaying()) return;
+    // Tabキーでボタンを選んでいるときのスペースは、ボタンの操作を優先する
+    if (event.code === 'Space' && event.target === startBtn) return;
 
-    if (event.keyCode === 37) { // Left
-        playerMove(-1);
-    } else if (event.keyCode === 39) { // Right
-        playerMove(1);
-    } else if (event.keyCode === 40) { // Down
-        playerDrop();
-    } else if (event.keyCode === 81) { // Q (Rotate Left if want)
-        playerRotate(-1);
-    } else if (event.keyCode === 87 || event.keyCode === 38) { // W or Up
-        playerRotate(1);
-    } else if (event.code === 'Space') { // Hard Drop
-        playerHardDrop();
-    }
+    event.preventDefault(); // ページのスクロールを防ぐ
+    if (action === 'drop' && event.repeat) return;
+    ACTIONS[action]();
 });
 
-startBtn.addEventListener('click', () => {
-    if (isGameOver) {
-        board = createMatrix(COLS, ROWS);
-        player.score = 0;
-        updateScore();
-        isGameOver = false;
-        playerReset();
-        startBtn.innerText = 'PAUSE';
-        update();
-    } else if (isPaused) {
-        isPaused = false;
-        update();
-        startBtn.innerText = 'PAUSE';
-    } else if (!animationId) {
-        // First Start
-        playerReset();
-        lastTime = performance.now(); // Initialize timing
-        dropCounter = 0;
-        update(lastTime);
-        startBtn.innerText = 'PAUSE';
-    } else {
-        // Pause
-        isPaused = true;
-        cancelAnimationFrame(animationId);
-        startBtn.innerText = 'RESUME';
+// タッチ操作: 左右と下は押し続けると連続で動く
+const REPEAT_DELAY = 220;
+const REPEAT_INTERVAL = 60;
+
+document.querySelectorAll('.touch-btn').forEach(button => {
+    const { action } = button.dataset;
+    const canRepeat = ['left', 'right', 'down'].includes(action);
+    let repeatTimer = null;
+
+    const stop = () => {
+        clearTimeout(repeatTimer);
+        button.classList.remove('is-pressed');
+    };
+
+    const step = delay => {
+        if (!isPlaying()) return;
+        const { matrix } = player;
+        ACTIONS[action]();
+        // ピースが着地したら止め、次のピースまで続けて動かさない
+        if (canRepeat && player.matrix === matrix) {
+            repeatTimer = setTimeout(() => step(REPEAT_INTERVAL), delay);
+        }
+    };
+
+    button.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        stop();
+        button.setPointerCapture(event.pointerId);
+        button.classList.add('is-pressed');
+        step(REPEAT_DELAY);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+        button.addEventListener(type, stop);
+    });
+    button.addEventListener('contextmenu', event => event.preventDefault());
+});
+
+startBtn.addEventListener('click', event => {
+    // クリック後もフォーカスが残ると、スペースキーで再びボタンが押されてしまう
+    if (event.detail > 0) startBtn.blur();
+
+    if (player.matrix && !isGameOver) {
+        togglePause();
+        return;
     }
+
+    // First start or restart
+    board = createMatrix(COLS, ROWS);
+    player.score = 0;
+    updateScore();
+    isGameOver = false;
+    playerReset();
+    startLoop();
+});
+
+// 画面を離れたら自動で一時停止する
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isPlaying()) togglePause();
 });
 
 // Initialize Score
