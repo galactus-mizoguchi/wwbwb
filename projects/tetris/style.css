@@ -67,6 +67,8 @@ header h1 {
 
 canvas#tetris {
     display: block;
+    width: 240px;
+    height: 400px;
     background-color: #050505;
 }
 
@@ -140,25 +142,136 @@ canvas#tetris {
     box-shadow: 0 0 15px var(--accent-color);
 }
 
+canvas#next {
+    width: 80px;
+    height: 80px;
+}
+
+/* タッチ操作ボタン(スマホ・タブレットのみ表示) */
+.touch-controls {
+    display: none;
+}
+
+.touch-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.touch-btn svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.touch-btn.is-pressed {
+    background: var(--accent-color);
+    color: #000;
+}
+
 /* Responsive */
-@media (max-width: 600px) {
-    .main-area {
-        flex-direction: column;
-        align-items: center;
+@media (max-width: 600px), (pointer: coarse) {
+    body {
+        min-height: 100dvh;
+        overflow: auto;
     }
-    
-    .sidebar {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
+
+    .game-container {
+        gap: 12px;
+        padding: 12px;
     }
-    
-    .controls-info {
-        display: none; /* Hide on small screens or make toggleable */
-    }
-    
+
     header h1 {
-        font-size: 2rem;
+        font-size: 1.6rem;
+        margin-bottom: 0;
+    }
+
+    /* 盤面の右に情報、下に操作ボタン */
+    .main-area {
+        /* 盤面の幅: 画面の幅と高さの両方に収まるほうを使う */
+        --board-width: max(150px, min(100vw - 170px, (100dvh - 190px) * 0.6, 360px));
+        display: grid;
+        grid-template-columns: auto 96px;
+        gap: 12px;
+        padding: 12px;
+        touch-action: manipulation;
+    }
+
+    canvas#tetris {
+        width: var(--board-width);
+        height: auto;
+        aspect-ratio: 3 / 5;
+    }
+
+    .sidebar {
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .score-box, .next-piece-box {
+        padding: 10px 6px;
+    }
+
+    #score {
+        font-size: 1.4rem;
+    }
+
+    canvas#next {
+        width: 64px;
+        height: 64px;
+    }
+
+    .controls-info {
+        display: none;
+    }
+
+    .btn {
+        padding: 12px 4px;
+        font-size: 0.85rem;
+    }
+
+    .touch-controls {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+    }
+}
+
+/* スマホ横向き: 操作ボタンも横に並べる */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+    header {
+        display: none;
+    }
+
+    .main-area {
+        --board-width: max(150px, (100dvh - 64px) * 0.6);
+        grid-template-columns: auto 96px 220px;
+    }
+
+    .touch-controls {
+        grid-column: auto;
+        grid-template-columns: repeat(2, 1fr);
+        align-self: end;
+    }
+
+    .touch-btn[data-action="drop"] {
+        grid-column: 1 / -1;
     }
 }

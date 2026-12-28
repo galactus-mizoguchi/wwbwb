@@ -18,7 +18,7 @@
         
         <div class="main-area">
             <div class="game-board-container">
-                <canvas id="tetris" width="240" height="400"></canvas>
+                <canvas id="tetris" width="480" height="800"></canvas>
             </div>
             
             <div class="sidebar">
@@ -29,7 +29,7 @@
                 
                 <div class="next-piece-box">
                     <h2>NEXT</h2>
-                    <canvas id="next" width="80" height="80"></canvas>
+                    <canvas id="next" width="160" height="160"></canvas>
                 </div>
 
                 <div class="controls-info">
@@ -42,6 +42,14 @@
                 </div>
                 
                 <button id="start-btn" class="btn">START GAME</button>
+            </div>
+
+            <div class="touch-controls" role="group" aria-label="操作ボタン">
+                <button type="button" class="touch-btn" data-action="left" aria-label="左へ移動"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button type="button" class="touch-btn" data-action="right" aria-label="右へ移動"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                <button type="button" class="touch-btn" data-action="rotate" aria-label="回転"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5M17 3v4h-4"/></svg></button>
+                <button type="button" class="touch-btn" data-action="down" aria-label="下へ移動"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+                <button type="button" class="touch-btn" data-action="drop" aria-label="一気に落とす"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l6 6 6-6M6 11l6 6 6-6M5 21h14"/></svg></button>
             </div>
         </div>
     </div>
