@@ -57,7 +57,11 @@ const NAME_TO_ROMAJI = {
   '山﨑愛生': 'Mei Yamazaki',
   '櫻井梨央': 'Rio Sakurai',
   '井上春華': 'Haruka Inoue',
-  '弓桁朱琴': 'Akane Yugeta'
+  '弓桁朱琴': 'Ako Yumigeta',
+  '杉原明紗': 'Meisa Sugihara',
+  '石川華望': 'Hanano Ishikawa',
+  '鈴木もあ': 'Moa Suzuki',
+  '安田美結': 'Miyu Yasuda'
 };
 
 // ============================================
@@ -214,7 +218,7 @@ const loadMembersData = async () => {
 // ============================================
 
 /**
- * 客席のペンライトを並べる（47本）
+ * 客席のペンライトを並べる（1人1本）
  */
 const renderLights = () => {
   const stage = $('#lights');
@@ -383,7 +387,7 @@ const createMemberCard = (member, index) => {
       <span class="member-number">${pad2(member.generation)}</span>
     </span>
     <span class="member-name">${member.name}</span>
-    <span class="member-name-en">${romaji ? `<b>${romaji}</b> / ` : ''}"${member.nickname}"</span>
+    <span class="member-name-en">${[romaji && `<b>${romaji}</b>`, member.nickname && `"${member.nickname}"`].filter(Boolean).join(' / ')}</span>
     <span class="member-card__foot">
       <span class="member-dates">${dateRange}</span>
       <span class="member-status ${active ? 'active' : 'graduated'}">${active ? 'Active' : 'Graduated'}</span>
@@ -486,7 +490,7 @@ const fillModal = (member) => {
       </div>
       <div class="modal-detail-item">
         <span class="modal-detail-label">Nickname</span>
-        <span class="modal-detail-value">${member.nickname}</span>
+        <span class="modal-detail-value">${member.nickname || '—'}</span>
       </div>
       <div class="modal-detail-item">
         <span class="modal-detail-label">Birthday</span>
@@ -498,11 +502,11 @@ const fillModal = (member) => {
       </div>
       <div class="modal-detail-item">
         <span class="modal-detail-label">Blood Type</span>
-        <span class="modal-detail-value">${member.bloodType}型</span>
+        <span class="modal-detail-value">${member.bloodType ? `${member.bloodType}型` : '—'}</span>
       </div>
       <div class="modal-detail-item">
         <span class="modal-detail-label">Height</span>
-        <span class="modal-detail-value">${member.height} cm</span>
+        <span class="modal-detail-value">${member.height ? `${member.height} cm` : '—'}</span>
       </div>
       <div class="modal-detail-item">
         <span class="modal-detail-label">Join</span>
