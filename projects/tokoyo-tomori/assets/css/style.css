@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   宵町ネオ 公式サイト
+   常夜ともり 公式サイト
    - モバイルファースト
    - body.is-off でネオン消灯（ブレーカーOFF）
    ========================================================================== */
@@ -432,7 +432,7 @@ ol {
   margin-left: -0.04em;
   font-family: var(--f-maru);
   font-weight: 500;
-  font-size: clamp(76px, 22vw, 188px);
+  font-size: clamp(58px, 17.6vw, 150px);
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
@@ -450,6 +450,11 @@ ol {
 .neon-char--alt {
   color: #e2fdff;
   text-shadow: var(--glow-cyan);
+}
+
+/* かなは字間が空いて見えるため詰める */
+.neon-char--alt + .neon-char--alt {
+  margin-left: -0.1em;
 }
 
 .neon-char:hover {
@@ -588,7 +593,7 @@ ol {
   z-index: 1;
 }
 
-.neo-sign {
+.tomori-sign {
   position: absolute;
   top: 0;
   left: 0;
@@ -597,38 +602,38 @@ ol {
   overflow: visible;
 }
 
-.neo-figure {
+.tomori-figure {
   position: relative;
   width: 82%;
   margin: 0 auto;
   animation: figure-float 6s ease-in-out infinite;
 }
 
-.neo-body {
+.tomori-body {
   width: 100%;
   height: auto;
 }
 
 /* 本体に重ねる差分（位置は立ち絵に対する割合） */
-.neo-pin,
-.neo-tip {
+.tomori-pin,
+.tomori-tip {
   position: absolute;
   height: auto;
 }
 
-.neo-pin {
+.tomori-pin {
   top: 1.309%;
   left: 50.089%;
   width: 24.15%;
   transition: opacity 0.6s;
 }
 
-.neo-figure.is-closed .neo-pin {
+.tomori-figure.is-closed .tomori-pin {
   opacity: 0;
 }
 
 /* 接触不良の毛先（消えた状態の髪を一瞬だけ重ねる） */
-.neo-tip {
+.tomori-tip {
   top: 8.726%;
   left: 55.456%;
   width: 15.206%;
@@ -660,7 +665,7 @@ ol {
     margin: 0 0 0 auto;
   }
 
-  .hero-figure .neo-figure {
+  .hero-figure .tomori-figure {
     position: absolute;
     top: -8px;
     left: 0;
@@ -781,8 +786,8 @@ ol {
   }
 }
 
-.is-lighting .neo-body,
-.is-lighting .neo-pin {
+.is-lighting .tomori-body,
+.is-lighting .tomori-pin {
   animation: light-up 1.4s steps(1, end) both;
 }
 
@@ -1298,31 +1303,31 @@ main > section {
   }
 }
 
-.design-figure .neo-figure {
+.design-figure .tomori-figure {
   width: 100%;
   animation: none;
   transition: filter 0.4s;
 }
 
 /* 解説中のパーツ以外を暗くする */
-.design-figure[data-focus] .neo-figure:not(.neo-figure--spot) {
+.design-figure[data-focus] .tomori-figure:not(.tomori-figure--spot) {
   filter: brightness(0.28) saturate(0.6);
 }
 
-.design-figure .neo-figure--spot {
+.design-figure .tomori-figure--spot {
   position: absolute;
   top: 0;
   left: 0;
   opacity: 0;
 }
 
-.design-figure[data-focus] .neo-figure--spot {
+.design-figure[data-focus] .tomori-figure--spot {
   opacity: 1;
   -webkit-mask-image: var(--spot);
   mask-image: var(--spot);
 }
 
-.neo-cord {
+.tomori-cord {
   position: absolute;
   top: 41.012%;
   left: 8.945%;
@@ -1352,7 +1357,7 @@ main > section {
   --spot: linear-gradient(transparent, transparent);
 }
 
-.design-figure[data-focus="cord"] .neo-cord {
+.design-figure[data-focus="cord"] .tomori-cord {
   opacity: 1;
 }
 
@@ -1886,16 +1891,16 @@ body.is-off .footer-sign-main {
 }
 
 /* 立ち絵も灯りを落とす */
-body.is-off .neo-body {
+body.is-off .tomori-body {
   filter: brightness(0.5) saturate(0.55);
 }
 
-body.is-off .neo-pin,
-body.is-off .neo-cord {
+body.is-off .tomori-pin,
+body.is-off .tomori-cord {
   opacity: 0;
 }
 
-body.is-off .neo-tip,
+body.is-off .tomori-tip,
 body.is-off .sign-letter--dead {
   animation: none;
 }
@@ -1904,7 +1909,7 @@ body.is-off .hero-wall {
   filter: brightness(0.6) saturate(0.4);
 }
 
-body.is-off .neo-figure,
+body.is-off .tomori-figure,
 body.is-off .glitch-word,
 body.is-off .open-sign-board {
   animation-play-state: paused;

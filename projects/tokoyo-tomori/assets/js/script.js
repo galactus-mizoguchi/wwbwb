@@ -1,5 +1,5 @@
 /* ==========================================================================
-   宵町ネオ 公式サイト
+   常夜ともり 公式サイト
    ========================================================================== */
 
 (() => {
@@ -13,7 +13,7 @@
   // 残光街の営業時間（JST 0:00〜5:00）
   const OPEN_HOUR = 0;
   const CLOSE_HOUR = 5;
-  const STORAGE_KEY = 'yoimachi-neo:breaker';
+  const STORAGE_KEY = 'tokoyo-tomori:breaker';
 
   /* ------------------------------------------------------------------------
      ユーティリティ
@@ -110,7 +110,7 @@
     }
 
     // ヘアピンの札も連動させる（解説用の複製にも反映）
-    document.querySelectorAll('.neo-figure').forEach((figure) => {
+    document.querySelectorAll('.tomori-figure').forEach((figure) => {
       figure.classList.toggle('is-closed', !isOpen);
     });
   };
@@ -160,7 +160,7 @@
      立ち絵：看板の枠を描き、ネオンが点くように現れる
      ------------------------------------------------------------------------ */
   const heroFigure = document.querySelector('.hero-figure');
-  const neoFigure = heroFigure.querySelector('.neo-figure');
+  const tomoriFigure = heroFigure.querySelector('.tomori-figure');
 
   const lightFigure = () => {
     const frame = heroFigure.querySelector('.tube--frame rect');
@@ -184,17 +184,17 @@
     figure.className = 'design-figure';
     figure.setAttribute('aria-hidden', 'true');
 
-    const base = neoFigure.cloneNode(true);
-    base.querySelector('.neo-body').removeAttribute('fetchpriority');
-    base.querySelector('.neo-body').alt = '';
+    const base = tomoriFigure.cloneNode(true);
+    base.querySelector('.tomori-body').removeAttribute('fetchpriority');
+    base.querySelector('.tomori-body').alt = '';
 
     const spot = base.cloneNode(true);
-    spot.classList.add('neo-figure--spot');
+    spot.classList.add('tomori-figure--spot');
 
     // コードは体の後ろを通るため、切り抜き画像で照らす
     const cord = document.createElement('img');
-    cord.className = 'neo-cord';
-    cord.src = 'assets/img/neo-cord.webp';
+    cord.className = 'tomori-cord';
+    cord.src = 'assets/img/tomori-cord.webp';
     cord.alt = '';
 
     figure.append(base, spot, cord);
