@@ -380,7 +380,7 @@
       "name": "譜久村聖",
       "generation": 9,
       "joinDate": "2011-01-02",
-      "graduateDate": "2023-12-10",
+      "graduateDate": "2023-11-29",
       "birthDate": "1996-10-30",
       "birthplace": "東京都",
       "bloodType": "O",
@@ -388,14 +388,14 @@
       "nickname": "ふくちゃん",
       "colorName": "ホットピンク",
       "color": "#FF1493",
-      "description": "9期メンバー。長く在籍し13代目リーダーとしてグループを牽引した。"
+      "description": "9期メンバー。9代目リーダーとして、約9年にわたりグループを牽引した。"
     },
     {
       "id": 27,
       "name": "生田衣梨奈",
       "generation": 9,
       "joinDate": "2011-01-02",
-      "graduateDate": null,
+      "graduateDate": "2025-07-08",
       "birthDate": "1997-07-07",
       "birthplace": "福岡県",
       "bloodType": "A",
@@ -403,7 +403,7 @@
       "nickname": "えりぽん",
       "colorName": "ライトブルー",
       "color": "#ADD8E6",
-      "description": "9期メンバー。現在も在籍中。明るくエネルギッシュなパフォーマンスで注目を集めている。"
+      "description": "9期メンバー。10代目リーダー。約14年半にわたり在籍した。"
     },
     {
       "id": 28,
@@ -455,7 +455,7 @@
       "name": "石田亜佑美",
       "generation": 10,
       "joinDate": "2011-09-29",
-      "graduateDate": "2023-12-10",
+      "graduateDate": "2024-12-06",
       "birthDate": "1997-01-07",
       "birthplace": "宮城県",
       "bloodType": "O",
@@ -500,7 +500,7 @@
       "name": "小田さくら",
       "generation": 11,
       "joinDate": "2012-09-14",
-      "graduateDate": null,
+      "graduateDate": "2026-12-11",
       "birthDate": "1999-03-12",
       "birthplace": "神奈川県",
       "bloodType": "A",
@@ -508,7 +508,7 @@
       "nickname": "さくら",
       "colorName": "ラベンダー",
       "color": "#E6E6FA",
-      "description": "11期メンバー。現在も在籍中。歌唱力に定評がある。"
+      "description": "11期メンバー。歌唱力に定評があり、サブリーダーも務めた。約14年3ヶ月にわたり在籍した。"
     },
     {
       "id": 35,
@@ -530,7 +530,7 @@
       "name": "野中美希",
       "generation": 12,
       "joinDate": "2014-09-30",
-      "graduateDate": "2024-12-09",
+      "graduateDate": null,
       "birthDate": "1999-10-07",
       "birthplace": "静岡県",
       "bloodType": "A",
@@ -538,14 +538,14 @@
       "nickname": "ちぇる",
       "colorName": "パープル",
       "color": "#800080",
-      "description": "12期メンバー。英語が堪能でグローバルな活躍が期待された。"
+      "description": "12期メンバー。現在も在籍中。英語が堪能な11代目リーダー。2027年春ツアーでの卒業を発表している。"
     },
     {
       "id": 37,
       "name": "牧野真莉愛",
       "generation": 12,
       "joinDate": "2014-09-30",
-      "graduateDate": null,
+      "graduateDate": "2026-06-24",
       "birthDate": "2001-02-02",
       "birthplace": "愛知県",
       "bloodType": "A",
@@ -553,14 +553,14 @@
       "nickname": "まりあ",
       "colorName": "ライトピンク",
       "color": "#FFB6C1",
-      "description": "12期メンバー。現在も在籍中。モデルとしても活躍。"
+      "description": "12期メンバー。サブリーダーも務め、モデルとしても活躍した。"
     },
     {
       "id": 38,
       "name": "羽賀朱音",
       "generation": 12,
       "joinDate": "2014-09-30",
-      "graduateDate": null,
+      "graduateDate": "2025-12-05",
       "birthDate": "2002-03-07",
       "birthplace": "長野県",
       "bloodType": "A",
@@ -568,7 +568,7 @@
       "nickname": "あかねちん",
       "colorName": "ピーチ",
       "color": "#FFDAB9",
-      "description": "12期メンバー。現在も在籍中。歌唱力に定評がある。"
+      "description": "12期メンバー。歌唱力に定評があった。横山玲奈とともに卒業。"
     },
     {
       "id": 39,
@@ -590,7 +590,7 @@
       "name": "横山玲奈",
       "generation": 13,
       "joinDate": "2016-12-12",
-      "graduateDate": null,
+      "graduateDate": "2025-12-05",
       "birthDate": "2001-02-22",
       "birthplace": "埼玉県",
       "bloodType": "O",
@@ -598,7 +598,7 @@
       "nickname": "よこやん",
       "colorName": "イエロー",
       "color": "#FFFF00",
-      "description": "13期メンバー。現在も在籍中。明るい笑顔と元気なキャラクターで人気。"
+      "description": "13期メンバー。明るい笑顔と元気なキャラクターで人気を集めた。羽賀朱音とともに卒業。"
     },
     {
       "id": 41,
@@ -620,7 +620,7 @@
       "name": "北川莉央",
       "generation": 15,
       "joinDate": "2019-06-22",
-      "graduateDate": null,
+      "graduateDate": "2025-12-27",
       "birthDate": "2004-03-16",
       "birthplace": "東京都",
       "bloodType": "O",
@@ -628,7 +628,7 @@
       "nickname": "りおりお",
       "colorName": "シーブルー",
       "color": "#006994",
-      "description": "15期メンバー。現在も在籍中。透明感のあるビジュアルと歌声が魅力。"
+      "description": "15期メンバー。透明感のあるビジュアルと歌声が魅力。"
     },
     {
       "id": 43,
@@ -638,7 +638,7 @@
       "graduateDate": null,
       "birthDate": "2005-05-09",
       "birthplace": "東京都",
-      "bloodType": "O",
+      "bloodType": "A",
       "height": 163,
       "nickname": "ほまたん",
       "colorName": "デイジー",
@@ -656,8 +656,8 @@
       "bloodType": "B",
       "height": 158,
       "nickname": "めいめい",
-      "colorName": "ブライトグリーン",
-      "color": "#66FF00",
+      "colorName": "ブルー",
+      "color": "#0000FF",
       "description": "15期メンバー。現在も在籍中。明るく元気なキャラクター。"
     },
     {
@@ -668,9 +668,9 @@
       "graduateDate": null,
       "birthDate": "2005-11-11",
       "birthplace": "東京都",
-      "bloodType": "A",
+      "bloodType": "O",
       "height": 161,
-      "nickname": "りおちゃん",
+      "nickname": "らいりー",
       "colorName": "ミルクティー",
       "color": "#C3B091",
       "description": "16期メンバー。現在も在籍中。落ち着いた雰囲気と柔らかな歌声が特徴。"
@@ -679,11 +679,11 @@
       "id": 46,
       "name": "井上春華",
       "generation": 17,
-      "joinDate": "2023-04-01",
+      "joinDate": "2023-05-23",
       "graduateDate": null,
       "birthDate": "2006-05-06",
       "birthplace": "京都府",
-      "bloodType": "B",
+      "bloodType": "A",
       "height": 161,
       "nickname": "はるはる",
       "colorName": "ミントグリーン",
@@ -694,16 +694,76 @@
       "id": 47,
       "name": "弓桁朱琴",
       "generation": 17,
-      "joinDate": "2023-04-01",
+      "joinDate": "2023-05-23",
       "graduateDate": null,
       "birthDate": "2008-07-08",
       "birthplace": "静岡県",
       "bloodType": "A",
       "height": 157,
-      "nickname": "あかねちゃん",
+      "nickname": "あこちゃん",
       "colorName": "ピュアレッド",
       "color": "#FF0000",
       "description": "17期メンバー。現在も在籍中。力強い歌声と情熱的なパフォーマンスが魅力。"
+    },
+    {
+      "id": 48,
+      "name": "杉原明紗",
+      "generation": 18,
+      "joinDate": "2026-03-21",
+      "graduateDate": null,
+      "birthDate": "2011-12-20",
+      "birthplace": "兵庫県",
+      "bloodType": null,
+      "height": null,
+      "nickname": null,
+      "colorName": "ライトブルー",
+      "color": "#ADD8E6",
+      "description": "18期メンバー。現在も在籍中。ハロプロ研修生から加入。特技はダンスとアクロバット。"
+    },
+    {
+      "id": 49,
+      "name": "石川華望",
+      "generation": 18,
+      "joinDate": "2026-06-24",
+      "graduateDate": null,
+      "birthDate": "2013-09-09",
+      "birthplace": "広島県",
+      "bloodType": "A",
+      "height": null,
+      "nickname": null,
+      "colorName": "オレンジ",
+      "color": "#FF8C00",
+      "description": "18期メンバー。現在も在籍中。ハロプロ研修生から加入。特技はダンス。"
+    },
+    {
+      "id": 50,
+      "name": "鈴木もあ",
+      "generation": 18,
+      "joinDate": "2026-06-24",
+      "graduateDate": null,
+      "birthDate": "2013-04-12",
+      "birthplace": "神奈川県",
+      "bloodType": "A",
+      "height": null,
+      "nickname": null,
+      "colorName": "ホットピンク",
+      "color": "#FF1493",
+      "description": "18期メンバー。現在も在籍中。ハロプロ研修生から加入。趣味は紙スクイーズ作り。"
+    },
+    {
+      "id": 51,
+      "name": "安田美結",
+      "generation": 18,
+      "joinDate": "2026-06-24",
+      "graduateDate": null,
+      "birthDate": "2012-04-19",
+      "birthplace": "大分県",
+      "bloodType": "O",
+      "height": null,
+      "nickname": null,
+      "colorName": "グリーン",
+      "color": "#228B22",
+      "description": "18期メンバー。現在も在籍中。オーディションに合格して加入。特技は水泳、クラリネット、習字。"
     }
   ]
 }
