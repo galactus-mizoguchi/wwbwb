@@ -86,16 +86,9 @@
                 </div>
 
                 <figure class="hero-figure">
-                    <!-- ネオン管で描いた立ち絵 -->
-                    <svg class="neo-figure" viewBox="0 0 420 560" role="img" aria-labelledby="neo-figure-title neo-figure-desc">
-                        <title id="neo-figure-title">宵町ネオの立ち絵（ネオンサイン）</title>
-                        <desc id="neo-figure-desc">ピンクからシアンに光るボブヘアの少女が、ウィンクしながらクリームソーダを掲げている。頭には「営業中」の札型ヘアピン、背中からは電源コードのしっぽが伸びている。</desc>
+                    <!-- 背後のネオン看板 -->
+                    <svg class="neo-sign" viewBox="0 0 420 560" aria-hidden="true">
                         <defs>
-                            <linearGradient id="hair-gradient" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0" stop-color="#ff4fa3"/>
-                                <stop offset="0.5" stop-color="#ff6fc0"/>
-                                <stop offset="1" stop-color="#43f0ff"/>
-                            </linearGradient>
                             <!-- ネオン管の発光（外側のにじみ＋白く明るい芯） -->
                             <filter id="neon-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="500" height="640">
                                 <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="glow-wide"/>
@@ -109,122 +102,23 @@
                                 </feMerge>
                             </filter>
                         </defs>
-
-                        <!-- 看板の枠 -->
-                        <g class="tube tube--frame" data-part="frame">
+                        <g class="tube tube--frame">
                             <rect x="18" y="18" width="384" height="524" rx="36"/>
                         </g>
-
-                        <!-- 電源コード（しっぽ） -->
-                        <g class="tube tube--cord" data-part="cord">
-                            <path d="M132 470 C 96 488, 70 470, 66 444 C 62 414, 96 404, 92 378 C 88 352, 52 350, 48 322"/>
-                            <path d="M38 322 L 58 322 L 58 304 L 38 304 Z"/>
-                            <path d="M43 304 L 43 292 M 53 304 L 53 292"/>
-                        </g>
-
-                        <!-- 体・衣装 -->
-                        <g class="tube tube--body" data-part="body">
-                            <!-- 首 -->
-                            <path d="M190 300 L 190 318 M 230 300 L 230 318"/>
-                            <!-- 肩〜腕 -->
-                            <path d="M190 318 C 158 322, 128 336, 116 372 L 104 470"/>
-                            <path d="M230 318 C 262 322, 290 334, 302 356"/>
-                            <!-- 胴 -->
-                            <path d="M128 400 C 136 440, 136 470, 132 500 L 290 500 C 284 470, 286 440, 296 400"/>
-                        </g>
-                        <g class="tube tube--collar" data-part="collar">
-                            <!-- 白襟 -->
-                            <path d="M190 318 C 196 334, 206 340, 210 340 C 214 340, 224 334, 230 318"/>
-                            <path d="M190 318 C 176 330, 176 346, 188 352 L 210 340 L 232 352 C 244 346, 244 330, 230 318"/>
-                        </g>
-                        <g class="tube tube--tie" data-part="tie">
-                            <!-- リボンタイ -->
-                            <path d="M210 342 L 190 332 L 192 356 Z M 210 342 L 230 332 L 228 356 Z"/>
-                            <path d="M206 346 L 198 376 M 214 346 L 222 376"/>
-                        </g>
-                        <g class="tube tube--apron" data-part="apron">
-                            <!-- フリルのエプロン -->
-                            <path d="M150 412 C 170 420, 250 420, 272 412"/>
-                            <path d="M154 414 L 158 480 Q 168 494, 178 482 Q 188 494, 198 482 Q 208 494, 218 482 Q 228 494, 238 482 Q 248 494, 258 482 Q 266 492, 268 480 L 270 414"/>
-                            <path d="M186 440 L 236 440 L 232 462 L 190 462 Z"/>
-                        </g>
-
-                        <!-- 顔 -->
-                        <g class="tube tube--face" data-part="face">
-                            <path d="M146 214 C 148 262, 176 298, 210 302 C 244 298, 272 262, 274 214"/>
-                            <!-- 左目（開き）-->
-                            <path d="M162 226 Q 176 212, 192 224"/>
-                            <path d="M160 222 L 154 216"/>
-                            <circle cx="178" cy="234" r="7"/>
-                            <!-- 右目（ウィンク）-->
-                            <path d="M228 230 Q 242 220, 256 230"/>
-                            <!-- 口 -->
-                            <path d="M200 266 Q 206 272, 212 266 Q 218 272, 224 266"/>
-                        </g>
-                        <g class="tube tube--blush" data-part="blush">
-                            <path d="M160 254 L 166 248 M 168 256 L 174 250"/>
-                            <path d="M246 254 L 252 248 M 254 256 L 260 250"/>
-                        </g>
-                        <g class="tube tube--eye" data-part="eye">
-                            <circle cx="178" cy="234" r="2.5"/>
-                        </g>
-
-                        <!-- 髪（ボブ） -->
-                        <g class="tube tube--hair" data-part="hair">
-                            <path d="M210 92 C 140 92, 112 146, 116 210 C 118 246, 120 270, 112 292 C 124 300, 140 296, 146 284"/>
-                            <path d="M210 92 C 280 92, 308 146, 304 210 C 302 240, 300 262, 306 280"/>
-                            <!-- 前髪 -->
-                            <path d="M140 196 C 156 182, 170 160, 176 132 C 182 160, 198 178, 214 184 C 214 162, 222 140, 236 126 C 240 158, 258 182, 282 194"/>
-                            <!-- 内側のアホ毛 -->
-                            <path d="M206 92 C 196 70, 206 52, 226 56 C 214 62, 212 76, 218 92"/>
-                        </g>
-                        <!-- 接触不良で点滅する毛先 -->
-                        <g class="tube tube--hair tube--glitch" data-part="hair-tip">
-                            <path d="M306 280 C 308 296, 296 304, 282 296"/>
-                        </g>
-
-                        <!-- 「営業中」ヘアピン -->
-                        <g class="hairpin" data-part="hairpin" transform="rotate(14 270 128)">
-                            <g class="tube tube--pin">
-                                <rect x="236" y="112" width="76" height="32" rx="6"/>
-                                <path d="M248 112 L 262 100 L 276 112"/>
-                            </g>
-                            <text class="hairpin-text" id="hairpin-text" x="274" y="135" text-anchor="middle">営業中</text>
-                        </g>
-
-                        <!-- クリームソーダ -->
-                        <g class="tube tube--glass" data-part="glass">
-                            <path d="M300 360 L 312 470 L 354 470 L 366 360"/>
-                            <path d="M318 470 L 318 488 M 348 470 L 348 488 M 306 490 L 360 490"/>
-                            <path d="M378 300 L 342 352"/>
-                        </g>
-                        <g class="tube tube--soda" data-part="soda">
-                            <path d="M304 396 L 362 396"/>
-                            <circle cx="322" cy="420" r="4"/>
-                            <circle cx="342" cy="440" r="3"/>
-                            <circle cx="330" cy="454" r="2.5"/>
-                        </g>
-                        <g class="tube tube--cream" data-part="cream">
-                            <path d="M298 362 C 296 338, 316 328, 332 334 C 350 324, 372 338, 368 362"/>
-                        </g>
-                        <g class="tube tube--cherry" data-part="cherry">
-                            <circle cx="350" cy="322" r="10"/>
-                            <path d="M352 312 C 356 296, 366 290, 374 288"/>
-                        </g>
-                        <!-- グラスを持つ手 -->
-                        <g class="tube tube--body" data-part="hand">
-                            <path d="M302 356 C 296 372, 300 386, 312 390"/>
-                        </g>
-
-                        <!-- 看板の文字 -->
-                        <g class="sign-letters" aria-hidden="true">
-                            <text class="sign-letter" x="60" y="80">喫</text>
-                            <text class="sign-letter" x="60" y="122">茶</text>
-                            <text class="sign-letter sign-letter--dead" x="60" y="164">ル</text>
-                            <text class="sign-letter" x="60" y="206">ナ</text>
+                        <g class="sign-letters">
+                            <text class="sign-letter" x="346" y="80">喫</text>
+                            <text class="sign-letter" x="346" y="122">茶</text>
+                            <text class="sign-letter sign-letter--dead" x="346" y="164">ル</text>
+                            <text class="sign-letter" x="346" y="206">ナ</text>
                         </g>
                     </svg>
-                    <figcaption class="visually-hidden">宵町ネオのネオン立ち絵</figcaption>
+
+                    <!-- 立ち絵（本体は「準備中」の札。点灯した札と消えた毛先を上に重ねる） -->
+                    <div class="neo-figure">
+                        <img class="neo-body" src="assets/img/neo.webp" srcset="assets/img/neo-600.webp 600w, assets/img/neo.webp 1000w" sizes="(min-width: 960px) 520px, 80vw" width="1000" height="2050" fetchpriority="high" alt="宵町ネオの立ち絵。内側がピンクとシアンに光る青黒いショートボブの少女が、クリームソーダを掲げて八重歯をのぞかせている。純喫茶の制服に透けるジャケットをはおり、頭には札型のヘアピン、腰からは光る電源コードのしっぽが伸びている。">
+                        <img class="neo-pin" src="assets/img/neo-pin.webp" width="242" height="215" alt="">
+                        <img class="neo-tip" src="assets/img/neo-tip.webp" width="152" height="250" alt="">
+                    </div>
                 </figure>
             </div>
 
@@ -380,29 +274,29 @@
                     <li class="design-part" data-reveal data-highlight="hair">
                         <button type="button" class="design-part-button">
                             <span class="design-part-num">01</span>
-                            <span class="design-part-name">ネオン管のボブ</span>
-                            <span class="design-part-text">ピンクからシアンへ光る二色の髪。右の毛先だけ接触不良で、ときどき点滅します。</span>
+                            <span class="design-part-name">灯るインナーカラー</span>
+                            <span class="design-part-text">夜空色のショートボブの内側に、ピンクとシアンのネオン管。シアンの毛先だけ接触不良で、ときどき消えます。</span>
                         </button>
                     </li>
                     <li class="design-part" data-reveal data-highlight="hairpin">
                         <button type="button" class="design-part-button">
                             <span class="design-part-num">02</span>
                             <span class="design-part-name">「営業中」のヘアピン</span>
-                            <span class="design-part-text">お店の札がモチーフ。配信していない時間は「準備中」に裏返ります。</span>
+                            <span class="design-part-text">お店の札がモチーフの小さな電飾看板。配信していない時間は灯りが落ちて「準備中」に変わります。</span>
                         </button>
                     </li>
                     <li class="design-part" data-reveal data-highlight="collar">
                         <button type="button" class="design-part-button">
                             <span class="design-part-num">03</span>
-                            <span class="design-part-name">純喫茶の制服</span>
-                            <span class="design-part-text">白襟、リボンタイ、フリルのエプロン。二代目マスターの奥さんが着ていた制服がモデル。</span>
+                            <span class="design-part-name">純喫茶の制服と、透けるジャケット</span>
+                            <span class="design-part-text">白い大きな襟に赤いリボン、黒のベストと白いエプロン。二代目マスターの奥さんの制服に、残光街で見つけたジャケットを重ねています。</span>
                         </button>
                     </li>
                     <li class="design-part" data-reveal data-highlight="glass">
                         <button type="button" class="design-part-button">
                             <span class="design-part-num">04</span>
                             <span class="design-part-name">クリームソーダ</span>
-                            <span class="design-part-text">ルナの看板メニュー。グラスの縁のさくらんぼは推しマークにもなっています。</span>
+                            <span class="design-part-text">ルナの看板メニュー。てっぺんのさくらんぼは推しマークにもなっています。</span>
                         </button>
                     </li>
                     <li class="design-part" data-reveal data-highlight="cord">
@@ -410,6 +304,13 @@
                             <span class="design-part-num">05</span>
                             <span class="design-part-name">電源コードのしっぽ</span>
                             <span class="design-part-text">最後の夜に抜かれたプラグ。本人いわく「もう二度と抜かせへん」。</span>
+                        </button>
+                    </li>
+                    <li class="design-part" data-reveal data-highlight="shoes">
+                        <button type="button" class="design-part-button">
+                            <span class="design-part-num">06</span>
+                            <span class="design-part-name">ネオン底のスニーカー</span>
+                            <span class="design-part-text">五十年ぶら下がっていたぶん、いまは自分の足で歩きたい。水たまりを踏むと、路地がピンクとシアンに染まります。</span>
                         </button>
                     </li>
                 </ol>

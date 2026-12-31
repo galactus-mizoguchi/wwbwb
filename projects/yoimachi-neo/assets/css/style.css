@@ -582,24 +582,102 @@ ol {
 /* 立ち絵 */
 .hero-figure {
   position: relative;
-  z-index: 1;
-  width: min(100%, 460px);
+  width: 100%;
+  max-width: 460px;
   margin: 0 auto;
+  z-index: 1;
 }
 
-@media (min-width: 960px) {
-  .hero-figure {
-    width: 100%;
-    max-width: 500px;
-    margin: 0 0 0 auto;
-  }
-}
-
-.neo-figure {
+.neo-sign {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+.neo-figure {
+  position: relative;
+  width: 82%;
+  margin: 0 auto;
   animation: figure-float 6s ease-in-out infinite;
+}
+
+.neo-body {
+  width: 100%;
+  height: auto;
+}
+
+/* 本体に重ねる差分（位置は立ち絵に対する割合） */
+.neo-pin,
+.neo-tip {
+  position: absolute;
+  height: auto;
+}
+
+.neo-pin {
+  top: 1.309%;
+  left: 50.089%;
+  width: 24.15%;
+  transition: opacity 0.6s;
+}
+
+.neo-figure.is-closed .neo-pin {
+  opacity: 0;
+}
+
+/* 接触不良の毛先（消えた状態の髪を一瞬だけ重ねる） */
+.neo-tip {
+  top: 8.726%;
+  left: 55.456%;
+  width: 15.206%;
+  opacity: 0;
+  animation: glitch-hair 5.2s steps(1, end) infinite;
+}
+
+@keyframes glitch-hair {
+  0%,
+  64%,
+  70%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+
+  61%,
+  67%,
+  73% {
+    opacity: 1;
+  }
+}
+
+/* PCでは立ち絵を大きく見せ、足元はヒーローの下端で切る */
+@media (min-width: 960px) {
+  .hero-figure {
+    align-self: stretch;
+    max-width: 520px;
+    margin: 0 0 0 auto;
+  }
+
+  .hero-figure .neo-figure {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 94%;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    background: linear-gradient(180deg, transparent, #090816);
+    pointer-events: none;
+    z-index: 1;
+  }
 }
 
 @keyframes figure-float {
@@ -614,9 +692,7 @@ ol {
 }
 
 /* ネオン管の基本スタイル */
-.tube path,
-.tube rect,
-.tube circle {
+.tube rect {
   fill: none;
   stroke: var(--tube, var(--c-pink));
   stroke-width: 4.5;
@@ -625,7 +701,6 @@ ol {
 }
 
 .tube,
-.hairpin-text,
 .sign-letter {
   filter: url(#neon-glow);
   transition: opacity 0.4s, filter 0.4s;
@@ -639,86 +714,6 @@ ol {
 .tube--frame rect {
   stroke-width: 3;
   stroke-dasharray: 2 14;
-}
-
-.tube--cord {
-  --tube: var(--c-cyan);
-}
-
-.tube--body {
-  --tube: var(--c-cyan);
-}
-
-.tube--collar {
-  --tube: #f4f0ff;
-}
-
-.tube--tie {
-  --tube: var(--c-red);
-}
-
-.tube--apron {
-  --tube: #ff8fcb;
-}
-
-.tube--face {
-  --tube: #ffd7a8;
-}
-
-.tube--eye {
-  --tube: var(--c-amber);
-}
-
-.tube--eye circle {
-  fill: var(--c-amber);
-}
-
-.tube--blush {
-  --tube: var(--c-pink);
-}
-
-.tube--hair {
-  --tube: url(#hair-gradient);
-}
-
-.tube--hair path {
-  stroke-width: 5;
-}
-
-.tube--pin {
-  --tube: var(--c-green);
-}
-
-.tube--glass {
-  --tube: #c8f9ff;
-}
-
-.tube--soda {
-  --tube: var(--c-green);
-}
-
-.tube--cream {
-  --tube: #fff1d0;
-}
-
-.tube--cherry {
-  --tube: var(--c-red);
-}
-
-.hairpin-text {
-  fill: var(--c-green);
-  font-family: var(--f-mincho);
-  font-weight: 900;
-  font-size: 19px;
-  letter-spacing: 0.08em;
-}
-
-.hairpin.is-closed .tube--pin {
-  --tube: #b6b0d4;
-}
-
-.hairpin.is-closed .hairpin-text {
-  fill: #b6b0d4;
 }
 
 .sign-letter {
@@ -757,11 +752,7 @@ ol {
   }
 }
 
-/* 接触不良の毛先 */
-.tube--glitch {
-  animation: glitch-tip 3.2s steps(1, end) infinite;
-}
-
+/* 接触不良の点滅（プロフィールの文字） */
 @keyframes glitch-tip {
   0%,
   60%,
@@ -777,19 +768,36 @@ ol {
   }
 }
 
-/* 線を描くように点灯（初回） */
-.is-drawing .tube path,
-.is-drawing .tube rect,
-.is-drawing .tube circle {
+/* 看板の枠を描き、立ち絵が点灯する（初回） */
+.is-lighting .tube--frame rect {
   stroke-dasharray: var(--len) var(--len);
   stroke-dashoffset: var(--len);
   animation: draw-tube 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-  animation-delay: var(--delay, 0s);
 }
 
 @keyframes draw-tube {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+.is-lighting .neo-body,
+.is-lighting .neo-pin {
+  animation: light-up 1.4s steps(1, end) both;
+}
+
+@keyframes light-up {
+  0%,
+  38%,
+  58% {
+    filter: brightness(0.18);
+  }
+
+  30%,
+  50%,
+  70%,
+  100% {
+    filter: none;
   }
 }
 
@@ -808,6 +816,7 @@ ol {
   text-decoration: none;
   text-transform: uppercase;
   transform: translateX(-50%);
+  z-index: 2;
 }
 
 .scroll-cue-line {
@@ -1265,7 +1274,9 @@ main > section {
 }
 
 .design-figure {
-  max-width: 360px;
+  position: relative;
+  width: 100%;
+  max-width: 300px;
   margin: 0 auto;
 }
 
@@ -1274,7 +1285,8 @@ main > section {
     grid-area: figure;
     position: sticky;
     top: calc(var(--header-h) + 24px);
-    width: 100%;
+    /* 全身が画面の高さに収まる幅にする（立ち絵の縦横比 1000:2050） */
+    max-width: max(260px, calc((100vh - var(--header-h) - 48px) * 0.487));
   }
 
   .design-parts {
@@ -1287,25 +1299,65 @@ main > section {
 }
 
 .design-figure .neo-figure {
+  width: 100%;
   animation: none;
+  transition: filter 0.4s;
 }
 
 /* 解説中のパーツ以外を暗くする */
-.design-figure [data-part] {
+.design-figure[data-focus] .neo-figure:not(.neo-figure--spot) {
+  filter: brightness(0.28) saturate(0.6);
+}
+
+.design-figure .neo-figure--spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.design-figure[data-focus] .neo-figure--spot {
+  opacity: 1;
+  -webkit-mask-image: var(--spot);
+  mask-image: var(--spot);
+}
+
+.neo-cord {
+  position: absolute;
+  top: 41.012%;
+  left: 8.945%;
+  width: 82.29%;
+  height: auto;
+  opacity: 0;
   transition: opacity 0.4s;
 }
 
-.design-figure.has-focus [data-part] {
-  opacity: 0.12;
-  animation: none;
+.design-figure[data-focus="hair"] {
+  --spot: radial-gradient(24% 11.5% at 51% 10.5%, #000 80%, transparent);
 }
 
-.design-figure.has-focus [data-part].is-focus {
+.design-figure[data-focus="hairpin"] {
+  --spot: radial-gradient(14% 6.4% at 62% 6.3%, #000 80%, transparent);
+}
+
+.design-figure[data-focus="collar"] {
+  --spot: radial-gradient(46% 20% at 58% 38%, #000 82%, transparent);
+}
+
+.design-figure[data-focus="glass"] {
+  --spot: radial-gradient(18% 10.5% at 17% 20%, #000 82%, transparent);
+}
+
+.design-figure[data-focus="cord"] {
+  --spot: linear-gradient(transparent, transparent);
+}
+
+.design-figure[data-focus="cord"] .neo-cord {
   opacity: 1;
 }
 
-.design-figure .sign-letters {
-  opacity: 0.2;
+.design-figure[data-focus="shoes"] {
+  --spot: radial-gradient(16% 8% at 48% 92.5%, #000 85%, transparent), radial-gradient(16% 8% at 69% 82.5%, #000 85%, transparent);
 }
 
 .design-parts {
@@ -1821,7 +1873,6 @@ body.is-off {
 }
 
 body.is-off .tube,
-body.is-off .hairpin-text,
 body.is-off .sign-letter {
   filter: none;
   opacity: 0.32;
@@ -1834,13 +1885,26 @@ body.is-off .footer-sign-main {
   color: #6d6690;
 }
 
+/* 立ち絵も灯りを落とす */
+body.is-off .neo-body {
+  filter: brightness(0.5) saturate(0.55);
+}
+
+body.is-off .neo-pin,
+body.is-off .neo-cord {
+  opacity: 0;
+}
+
+body.is-off .neo-tip,
+body.is-off .sign-letter--dead {
+  animation: none;
+}
+
 body.is-off .hero-wall {
   filter: brightness(0.6) saturate(0.4);
 }
 
 body.is-off .neo-figure,
-body.is-off .tube--glitch,
-body.is-off .sign-letter--dead,
 body.is-off .glitch-word,
 body.is-off .open-sign-board {
   animation-play-state: paused;

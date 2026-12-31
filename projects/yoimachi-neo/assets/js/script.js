@@ -110,11 +110,8 @@
     }
 
     // ヘアピンの札も連動させる（解説用の複製にも反映）
-    document.querySelectorAll('.hairpin').forEach((pin) => {
-      pin.classList.toggle('is-closed', !isOpen);
-    });
-    document.querySelectorAll('.hairpin-text').forEach((text) => {
-      text.textContent = isOpen ? '営業中' : '準備中';
+    document.querySelectorAll('.neo-figure').forEach((figure) => {
+      figure.classList.toggle('is-closed', !isOpen);
     });
   };
 
@@ -160,72 +157,55 @@
   };
 
   /* ------------------------------------------------------------------------
-     立ち絵：ネオン管を描くように点灯
+     立ち絵：看板の枠を描き、ネオンが点くように現れる
      ------------------------------------------------------------------------ */
-  const heroFigure = document.querySelector('.hero-figure .neo-figure');
+  const heroFigure = document.querySelector('.hero-figure');
+  const neoFigure = heroFigure.querySelector('.neo-figure');
 
-  const drawFigure = () => {
-    const strokes = heroFigure.querySelectorAll('.tube path, .tube rect, .tube circle');
+  const lightFigure = () => {
+    const frame = heroFigure.querySelector('.tube--frame rect');
 
-    strokes.forEach((stroke, index) => {
-      const length = Math.ceil(stroke.getTotalLength());
-      stroke.style.setProperty('--len', length);
-      stroke.style.setProperty('--delay', `${0.15 + index * 0.035}s`);
-    });
+    frame.style.setProperty('--len', Math.ceil(frame.getTotalLength()));
+    heroFigure.classList.add('is-lighting');
 
-    heroFigure.classList.add('is-drawing');
-
-    // 描画が終わったら通常状態に戻す（枠の点線などを復元するため）
-    const total = 1600 + 150 + strokes.length * 35 + 200;
-    window.setTimeout(() => {
-      heroFigure.classList.remove('is-drawing');
-      strokes.forEach((stroke) => {
-        stroke.style.removeProperty('--len');
-        stroke.style.removeProperty('--delay');
-      });
-    }, total);
+    // 終わったら通常状態に戻す（枠の点線を復元するため）
+    window.setTimeout(() => heroFigure.classList.remove('is-lighting'), 2000);
   };
 
   /* ------------------------------------------------------------------------
-     立ち絵解説：ヒーローの立ち絵を複製し、パーツを強調表示
+     立ち絵解説：立ち絵を複製し、解説中のパーツだけを照らす
+     暗くした立ち絵の上に、CSSのマスクで切り抜いた明るい立ち絵を重ねる
      ------------------------------------------------------------------------ */
-  const PART_MAP = {
-    hair: ['hair', 'hair-tip'],
-    hairpin: ['hairpin'],
-    collar: ['collar', 'tie', 'apron'],
-    glass: ['glass', 'soda', 'cream', 'cherry', 'hand'],
-    cord: ['cord'],
-  };
-
   const setupDesignFigure = () => {
     const layout = document.querySelector('.design-layout');
     const parts = [...document.querySelectorAll('.design-part')];
-    if (!layout || !heroFigure) {
-      return;
-    }
 
     const figure = document.createElement('div');
     figure.className = 'design-figure';
     figure.setAttribute('aria-hidden', 'true');
 
-    const clone = heroFigure.cloneNode(true);
-    clone.classList.remove('is-drawing');
-    // ID の重複を避ける（フィルターやグラデーションは元の定義を参照する）
-    clone.querySelectorAll('defs, title, desc').forEach((el) => el.remove());
-    clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-    clone.removeAttribute('aria-labelledby');
-    clone.removeAttribute('role');
-    clone.querySelectorAll('[style]').forEach((el) => el.removeAttribute('style'));
+    const base = neoFigure.cloneNode(true);
+    base.querySelector('.neo-body').removeAttribute('fetchpriority');
+    base.querySelector('.neo-body').alt = '';
 
-    figure.appendChild(clone);
+    const spot = base.cloneNode(true);
+    spot.classList.add('neo-figure--spot');
+
+    // コードは体の後ろを通るため、切り抜き画像で照らす
+    const cord = document.createElement('img');
+    cord.className = 'neo-cord';
+    cord.src = 'assets/img/neo-cord.webp';
+    cord.alt = '';
+
+    figure.append(base, spot, cord);
     layout.prepend(figure);
 
     const focusPart = (key) => {
-      const targets = PART_MAP[key] || [];
-      figure.classList.toggle('has-focus', targets.length > 0);
-      clone.querySelectorAll('[data-part]').forEach((el) => {
-        el.classList.toggle('is-focus', targets.includes(el.dataset.part));
-      });
+      if (key) {
+        figure.dataset.focus = key;
+      } else {
+        delete figure.dataset.focus;
+      }
       parts.forEach((part) => {
         part.classList.toggle('is-active', part.dataset.highlight === key);
       });
@@ -366,9 +346,9 @@
   };
 
   updateHeader();
+  setupDesignFigure();
   updateOpenSign();
   highlightToday();
-  setupDesignFigure();
   setupReveal();
   updateStoryGiant();
 
@@ -379,7 +359,7 @@
   }, 30 * 1000);
 
   if (!prefersReducedMotion) {
-    drawFigure();
+    lightFigure();
     scheduleRandomFlicker();
   }
 })();
