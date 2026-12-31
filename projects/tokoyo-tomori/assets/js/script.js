@@ -1,294 +1,114 @@
 /* ==========================================================================
-   常夜ともり 公式サイト
+   常夜ともり OFFICIAL SITE
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const root = document.documentElement;
-  root.classList.remove('no-js');
+  document.documentElement.classList.remove('no-js');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 残光街の営業時間（JST 0:00〜5:00）
-  const OPEN_HOUR = 0;
+  // 営業時間（JST 0:00〜5:00）
   const CLOSE_HOUR = 5;
-  const STORAGE_KEY = 'tokoyo-tomori:breaker';
+  const DAY_MINUTES = 24 * 60;
+  const WEEK_MINUTES = 7 * DAY_MINUTES;
+  const DAY_NAMES = ['日', '月', '火', '水', '木', '金', '土'];
 
-  /* ------------------------------------------------------------------------
-     ユーティリティ
-     ------------------------------------------------------------------------ */
-
-  // 日本時間の「時・分・曜日」を取得する
+  // 日本時間の「曜日・時・分」を取得する
   const getJstNow = () => {
-    const now = new Date();
-    const jst = new Date(now.getTime() + (now.getTimezoneOffset() + 9 * 60) * 60 * 1000);
+    const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
     return {
-      hour: jst.getHours(),
-      minute: jst.getMinutes(),
-      day: jst.getDay(),
+      day: jst.getUTCDay(),
+      hour: jst.getUTCHours(),
+      minute: jst.getUTCMinutes(),
     };
   };
 
-  // localStorage はプライベートモード等で例外になることがあるため保護する
-  const storage = {
-    get(key) {
-      try {
-        return window.localStorage.getItem(key);
-      } catch (error) {
-        return null;
-      }
-    },
-    set(key, value) {
-      try {
-        window.localStorage.setItem(key, value);
-      } catch (error) {
-        // 保存できなくても表示には影響しない
-      }
-    },
-  };
-
   /* ------------------------------------------------------------------------
-     ヘッダー：スクロールで背景を付ける
+     店の灯り（夜の配色への切り替え）
+     初期値は営業時間に合わせ、押したあとは手動の状態を優先する
      ------------------------------------------------------------------------ */
-  const header = document.querySelector('.site-header');
+  const lightSwitch = document.getElementById('light-switch');
+  let isManual = false;
 
-  const updateHeader = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  const setLight = (isOn) => {
+    document.body.classList.toggle('is-night', isOn);
+    lightSwitch.setAttribute('aria-pressed', String(isOn));
   };
 
-  /* ------------------------------------------------------------------------
-     ブレーカー：ネオンの点灯／消灯
-     ------------------------------------------------------------------------ */
-  const breaker = document.getElementById('breaker');
-  const breakerState = document.getElementById('breaker-state');
-
-  const setBreaker = (isOn) => {
-    document.body.classList.toggle('is-off', !isOn);
-    breaker.setAttribute('aria-pressed', String(isOn));
-    breakerState.textContent = isOn ? 'ON' : 'OFF';
-    storage.set(STORAGE_KEY, isOn ? 'on' : 'off');
-  };
-
-  setBreaker(storage.get(STORAGE_KEY) !== 'off');
-
-  breaker.addEventListener('click', () => {
-    setBreaker(breaker.getAttribute('aria-pressed') !== 'true');
+  lightSwitch.addEventListener('click', () => {
+    isManual = true;
+    setLight(lightSwitch.getAttribute('aria-pressed') !== 'true');
   });
 
   /* ------------------------------------------------------------------------
-     営業中／準備中の札（JSTで判定）
+     営業状況と次の配信
      ------------------------------------------------------------------------ */
-  const openSign = document.getElementById('open-sign');
-  const openSignEn = document.getElementById('open-sign-en');
-  const openSignJa = document.getElementById('open-sign-ja');
-  const openSignNote = document.getElementById('open-sign-note');
+  const shopSign = document.getElementById('shop-sign');
+  const shopSignState = document.getElementById('shop-sign-state');
+  const nextTime = document.getElementById('next-time');
+  const nextName = document.getElementById('next-name');
+  const figure = document.querySelector('.tomori-figure');
+  const menuItems = [...document.querySelectorAll('.menu-item')];
 
-  const formatDuration = (minutes) => {
-    const h = Math.floor(minutes / 60);
-    const m = minutes % 60;
-    return h > 0 ? `${h}時間${m}分` : `${m}分`;
+  // 「24:30」形式の開始時刻を、日曜0時からの分数に直す
+  const toWeekMinutes = (item) => {
+    const [hour, minute] = item.dataset.start.split(':').map(Number);
+    return (Number(item.dataset.day) * DAY_MINUTES + hour * 60 + minute) % WEEK_MINUTES;
   };
 
-  const updateOpenSign = () => {
-    const { hour, minute } = getJstNow();
-    const isOpen = hour >= OPEN_HOUR && hour < CLOSE_HOUR;
-    const nowMinutes = hour * 60 + minute;
-    const pad = (n) => String(n).padStart(2, '0');
-    const clock = `${pad(hour)}:${pad(minute)}`;
+  const updateShop = () => {
+    const { day, hour, minute } = getJstNow();
+    const isOpen = hour < CLOSE_HOUR;
+    const now = day * DAY_MINUTES + hour * 60 + minute;
 
-    openSign.dataset.state = isOpen ? 'open' : 'closed';
-    openSignEn.textContent = isOpen ? 'OPEN' : 'CLOSED';
-    openSignJa.textContent = isOpen ? '営業中' : '準備中';
-
-    if (isOpen) {
-      const rest = CLOSE_HOUR * 60 - nowMinutes;
-      openSignNote.innerHTML = `残光街時間 <strong>${clock}</strong>　閉店まであと <strong>${formatDuration(rest)}</strong>`;
-    } else {
-      const rest = 24 * 60 - nowMinutes;
-      openSignNote.innerHTML = `残光街時間 <strong>${clock}</strong>　開店まであと <strong>${formatDuration(rest)}</strong>`;
+    shopSign.dataset.state = isOpen ? 'open' : 'closed';
+    shopSignState.textContent = isOpen ? '営業中' : '準備中';
+    figure.classList.toggle('is-closed', !isOpen);
+    if (!isManual) {
+      setLight(isOpen);
     }
 
-    // ヘアピンの札も連動させる（解説用の複製にも反映）
-    document.querySelectorAll('.tomori-figure').forEach((figure) => {
-      figure.classList.toggle('is-closed', !isOpen);
-    });
+    // いちばん近い配信を探す
+    const next = menuItems
+      .map((item) => ({ item, wait: (toWeekMinutes(item) - now + WEEK_MINUTES) % WEEK_MINUTES }))
+      .sort((a, b) => a.wait - b.wait)[0].item;
+
+    nextTime.textContent = `${DAY_NAMES[Number(next.dataset.day)]}曜 ${next.dataset.start}`;
+    nextName.textContent = next.dataset.name;
+    menuItems.forEach((item) => item.classList.toggle('is-next', item === next));
   };
 
   /* ------------------------------------------------------------------------
-     本日の配信をハイライト
-     深夜（5時まで）は「前日の夜」の番組として扱う
+     スマホ用メニュー
      ------------------------------------------------------------------------ */
-  const highlightToday = () => {
-    const { hour, day } = getJstNow();
-    const showDay = hour < CLOSE_HOUR ? (day + 6) % 7 : day;
+  const nav = document.getElementById('site-nav');
+  const navToggle = document.getElementById('nav-toggle');
 
-    document.querySelectorAll('.menu-item').forEach((item) => {
-      item.classList.toggle('is-today', Number(item.dataset.day) === showDay);
-    });
+  const setNav = (isOpen) => {
+    document.body.classList.toggle('is-nav-open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
   };
 
-  /* ------------------------------------------------------------------------
-     ネオン文字の接触不良
-     ------------------------------------------------------------------------ */
-  const neonChars = [...document.querySelectorAll('.neon-char')];
-
-  const flicker = (el) => {
-    el.classList.remove('is-flicker');
-    // アニメーションを最初から再生し直すため、レイアウトを一度確定させる
-    void el.getBoundingClientRect();
-    el.classList.add('is-flicker');
-  };
-
-  neonChars.forEach((char) => {
-    char.addEventListener('click', () => flicker(char));
-    char.addEventListener('animationend', () => char.classList.remove('is-flicker'));
+  navToggle.addEventListener('click', () => {
+    setNav(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      setNav(false);
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.body.classList.contains('is-nav-open')) {
+      setNav(false);
+      navToggle.focus();
+    }
   });
 
-  const scheduleRandomFlicker = () => {
-    const wait = 2500 + Math.random() * 4500;
-    window.setTimeout(() => {
-      if (!document.body.classList.contains('is-off') && !document.hidden) {
-        const target = neonChars[Math.floor(Math.random() * neonChars.length)];
-        flicker(target);
-      }
-      scheduleRandomFlicker();
-    }, wait);
-  };
-
   /* ------------------------------------------------------------------------
-     立ち絵：看板の枠を描き、ネオンが点くように現れる
-     ------------------------------------------------------------------------ */
-  const heroFigure = document.querySelector('.hero-figure');
-  const tomoriFigure = heroFigure.querySelector('.tomori-figure');
-
-  const lightFigure = () => {
-    const frame = heroFigure.querySelector('.tube--frame rect');
-
-    frame.style.setProperty('--len', Math.ceil(frame.getTotalLength()));
-    heroFigure.classList.add('is-lighting');
-
-    // 終わったら通常状態に戻す（枠の点線を復元するため）
-    window.setTimeout(() => heroFigure.classList.remove('is-lighting'), 2000);
-  };
-
-  /* ------------------------------------------------------------------------
-     立ち絵解説：立ち絵を複製し、解説中のパーツだけを照らす
-     暗くした立ち絵の上に、CSSのマスクで切り抜いた明るい立ち絵を重ねる
-     ------------------------------------------------------------------------ */
-  const setupDesignFigure = () => {
-    const layout = document.querySelector('.design-layout');
-    const parts = [...document.querySelectorAll('.design-part')];
-
-    const figure = document.createElement('div');
-    figure.className = 'design-figure';
-    figure.setAttribute('aria-hidden', 'true');
-
-    const base = tomoriFigure.cloneNode(true);
-    base.querySelector('.tomori-body').removeAttribute('fetchpriority');
-    base.querySelector('.tomori-body').alt = '';
-
-    const spot = base.cloneNode(true);
-    spot.classList.add('tomori-figure--spot');
-
-    // コードは体の後ろを通るため、切り抜き画像で照らす
-    const cord = document.createElement('img');
-    cord.className = 'tomori-cord';
-    cord.src = 'assets/img/tomori-cord.webp';
-    cord.alt = '';
-
-    figure.append(base, spot, cord);
-    layout.prepend(figure);
-
-    const focusPart = (key) => {
-      if (key) {
-        figure.dataset.focus = key;
-      } else {
-        delete figure.dataset.focus;
-      }
-      parts.forEach((part) => {
-        part.classList.toggle('is-active', part.dataset.highlight === key);
-      });
-    };
-
-    parts.forEach((part) => {
-      const button = part.querySelector('button');
-      const key = part.dataset.highlight;
-      button.addEventListener('mouseenter', () => focusPart(key));
-      button.addEventListener('focus', () => focusPart(key));
-      button.addEventListener('click', () => focusPart(key));
-    });
-
-    document.querySelector('.design-parts').addEventListener('mouseleave', () => focusPart(null));
-  };
-
-  /* ------------------------------------------------------------------------
-     スクロールで出現・数字のカウントアップ
-     ------------------------------------------------------------------------ */
-  const countUp = (el) => {
-    const target = Number(el.dataset.count);
-    const duration = 1200;
-    const start = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      el.textContent = String(Math.round(target * eased));
-      if (progress < 1) {
-        window.requestAnimationFrame(tick);
-      }
-    };
-
-    window.requestAnimationFrame(tick);
-  };
-
-  const setupReveal = () => {
-    const items = document.querySelectorAll('[data-reveal]');
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      items.forEach((item) => item.classList.add('is-visible'));
-      return;
-    }
-
-    // Bento などの並びは少しずつ時間差で出す
-    document.querySelectorAll('.bento, .design-parts, .timeline').forEach((group) => {
-      group.querySelectorAll('[data-reveal]').forEach((item, index) => {
-        item.style.setProperty('--reveal-delay', `${(index % 4) * 0.08}s`);
-      });
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        entry.target.classList.add('is-visible');
-        entry.target.querySelectorAll('.count-up').forEach(countUp);
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-
-    items.forEach((item) => observer.observe(item));
-  };
-
-  /* ------------------------------------------------------------------------
-     ストーリーの巨大文字をスクロールに合わせて横に流す
-     ------------------------------------------------------------------------ */
-  const storyGiant = document.querySelector('.story-giant');
-  const story = document.querySelector('.story');
-
-  const updateStoryGiant = () => {
-    if (!storyGiant || prefersReducedMotion) {
-      return;
-    }
-    const rect = story.getBoundingClientRect();
-    const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-    const clamped = Math.min(Math.max(progress, 0), 1);
-    storyGiant.style.setProperty('--shift', `${(0.5 - clamped) * 60}vw`);
-  };
-
-  /* ------------------------------------------------------------------------
-     カラーパレット：クリックでコピー
+     お知らせ表示・カラーコードのコピー
      ------------------------------------------------------------------------ */
   const toast = document.getElementById('toast');
   let toastTimer = null;
@@ -297,31 +117,19 @@
     toast.textContent = message;
     toast.classList.add('is-shown');
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove('is-shown'), 1800);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-shown'), 2200);
   };
 
-  const copyText = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    // 非HTTPS環境向けのフォールバック
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    textarea.remove();
-  };
+  // 架空のサイトのため、外部リンクの代わりにお知らせを出す
+  document.querySelectorAll('[data-soon]').forEach((button) => {
+    button.addEventListener('click', () => showToast(`${button.dataset.soon}は、ただいま準備中です`));
+  });
 
   document.querySelectorAll('.swatch').forEach((swatch) => {
     swatch.addEventListener('click', async () => {
       const color = swatch.dataset.color.toUpperCase();
       try {
-        await copyText(color);
+        await navigator.clipboard.writeText(color);
         showToast(`${color} をコピーしました`);
       } catch (error) {
         showToast(`コピーできませんでした（${color}）`);
@@ -330,36 +138,27 @@
   });
 
   /* ------------------------------------------------------------------------
+     スクロールで出現
+     ------------------------------------------------------------------------ */
+  const revealItems = document.querySelectorAll('[data-reveal]');
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealItems.forEach((item) => observer.observe(item));
+  }
+
+  /* ------------------------------------------------------------------------
      初期化
      ------------------------------------------------------------------------ */
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) {
-      return;
-    }
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      updateHeader();
-      updateStoryGiant();
-      ticking = false;
-    });
-  };
-
-  updateHeader();
-  setupDesignFigure();
-  updateOpenSign();
-  highlightToday();
-  setupReveal();
-  updateStoryGiant();
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.setInterval(() => {
-    updateOpenSign();
-    highlightToday();
-  }, 30 * 1000);
-
-  if (!prefersReducedMotion) {
-    lightFigure();
-    scheduleRandomFlicker();
-  }
+  updateShop();
+  window.setInterval(updateShop, 30 * 1000);
 })();

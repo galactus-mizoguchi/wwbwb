@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>常夜ともり｜今夜も、営業中。</title>
-    <meta name="description" content="閉店した純喫茶のネオン看板に宿った付喪神。役目を終えた灯りが集まる電脳の街「残光街」から、深夜だけ営業するVTuber・常夜ともりの公式サイトです。">
-    <meta name="theme-color" content="#0b0a1a">
+    <title>常夜ともり OFFICIAL SITE｜今夜も、営業中。</title>
+    <meta name="description" content="深夜0時から朝5時まで営業中。純喫茶のネオン看板に宿った付喪神、個人勢VTuber・常夜ともりの公式サイトです。最新情報、配信スケジュール、プロフィール、二次創作ガイドラインはこちら。">
+    <meta name="theme-color" content="#faf6ec">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="常夜ともり｜今夜も、営業中。">
-    <meta property="og:description" content="閉店した純喫茶のネオン看板に宿った付喪神VTuber・常夜ともりの公式サイト。">
+    <meta property="og:title" content="常夜ともり OFFICIAL SITE｜今夜も、営業中。">
+    <meta property="og:description" content="純喫茶のネオン看板に宿った付喪神、個人勢VTuber・常夜ともりの公式サイト。">
     <meta property="og:url" content="https://wwbwb.com/projects/tokoyo-tomori/">
     <meta property="og:image" content="https://wwbwb.com/assets/img/projects/tokoyo-tomori.png">
-    <meta property="og:site_name" content="常夜ともり">
+    <meta property="og:site_name" content="常夜ともり OFFICIAL SITE">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@300;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Syne:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -25,422 +25,252 @@
 
     <!-- ヘッダー -->
     <header class="site-header">
-        <a class="site-logo" href="#top" aria-label="常夜ともり トップへ">
-            <span class="site-logo-mark" aria-hidden="true">T</span>
-            <span class="site-logo-text">常夜ともり</span>
+        <a class="site-logo" href="#top">
+            <span class="site-logo-name">常夜ともり</span>
+            <span class="site-logo-sub">OFFICIAL SITE</span>
         </a>
-        <nav class="site-nav" aria-label="ページ内メニュー">
+        <nav class="site-nav" id="site-nav" aria-label="ページ内メニュー">
             <ul>
-                <li><a href="#story">Story</a></li>
-                <li><a href="#profile">Profile</a></li>
-                <li><a href="#design">Design</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#history">History</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#movie">Movie</a></li>
+                <li><a href="#fans">For Fans</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        <button class="breaker" type="button" id="breaker" aria-pressed="true" aria-label="ネオンの点灯・消灯を切り替える">
-            <span class="breaker-label">BREAKER</span>
-            <span class="breaker-switch" aria-hidden="true"><span class="breaker-knob"></span></span>
-            <span class="breaker-state" id="breaker-state">ON</span>
+        <button class="light-switch" type="button" id="light-switch" aria-pressed="false">
+            <span class="light-switch-label">店の灯り</span>
+            <span class="light-switch-track" aria-hidden="true"><span class="light-switch-knob"></span></span>
+        </button>
+        <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
         </button>
     </header>
 
     <main id="main">
         <!-- ヒーロー -->
         <section class="hero" id="top" aria-labelledby="hero-title">
-            <div class="hero-bg" aria-hidden="true">
-                <div class="hero-wall"></div>
-                <div class="hero-rain"></div>
-                <div class="hero-puddle"></div>
-            </div>
+            <h1 class="hero-title" id="hero-title" aria-label="常夜ともり">
+                <span class="hero-title-group" aria-hidden="true"><span class="hero-char">常</span><span class="hero-char">夜</span></span>
+                <span class="hero-title-group" aria-hidden="true"><span class="hero-char">と</span><span class="hero-char">も</span><span class="hero-char">り</span></span>
+            </h1>
 
-            <div class="hero-inner">
-                <div class="hero-copy">
-                    <p class="hero-kicker">
-                        <span class="hero-kicker-line">純喫茶ルナ　電脳支店</span>
-                        <span class="hero-kicker-sub">ZANKOUGAI 0:00 — 5:00</span>
-                    </p>
+            <div class="hero-coaster" aria-hidden="true"></div>
 
-                    <h1 class="hero-title" id="hero-title">
-                        <span class="hero-title-ruby" aria-hidden="true">TOKOYO TOMORI</span>
-                        <span class="neon-text" data-flicker-target>
-                            <span class="neon-char">常</span><span class="neon-char">夜</span><span class="neon-char neon-char--alt">と</span><span class="neon-char neon-char--alt">も</span><span class="neon-char neon-char--alt">り</span>
-                        </span>
-                    </h1>
-
-                    <p class="hero-catch">今夜も、<em>営業中。</em></p>
-                    <p class="hero-lead">
-                        閉店した純喫茶の、ネオン看板の付喪神。<br>
-                        役目を終えた灯りが集まる街「残光街」から、深夜だけ配信しています。
-                    </p>
-
-                    <!-- 営業時間に応じて切り替わる札 -->
-                    <div class="open-sign" id="open-sign" data-state="closed" role="status" aria-live="polite">
-                        <span class="open-sign-chain" aria-hidden="true"></span>
-                        <div class="open-sign-board">
-                            <span class="open-sign-en" id="open-sign-en">CLOSED</span>
-                            <span class="open-sign-ja" id="open-sign-ja">準備中</span>
-                        </div>
-                        <p class="open-sign-note" id="open-sign-note">現在時刻を確認しています…</p>
-                    </div>
+            <div class="hero-figure">
+                <!-- 本体は「準備中」の札。営業中は点灯した札を重ねる -->
+                <div class="tomori-figure">
+                    <img class="tomori-body" src="assets/img/tomori.webp" srcset="assets/img/tomori-600.webp 600w, assets/img/tomori.webp 1000w" sizes="(min-width: 960px) 46vw, 100vw" width="1000" height="2050" fetchpriority="high" alt="常夜ともりの公式イラスト。内側がピンクとシアンに光る青黒いショートボブの少女が、クリームソーダを掲げて笑っている。">
+                    <img class="tomori-pin" src="assets/img/tomori-pin.webp" width="242" height="215" alt="">
+                    <img class="tomori-tip" src="assets/img/tomori-tip.webp" width="152" height="250" alt="">
                 </div>
-
-                <figure class="hero-figure">
-                    <!-- 背後のネオン看板 -->
-                    <svg class="tomori-sign" viewBox="0 0 420 560" aria-hidden="true">
-                        <defs>
-                            <!-- ネオン管の発光（外側のにじみ＋白く明るい芯） -->
-                            <filter id="neon-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="500" height="640">
-                                <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="glow-wide"/>
-                                <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="glow-near"/>
-                                <feColorMatrix in="SourceGraphic" type="matrix" values="0.4 0 0 0 0.6  0 0.4 0 0 0.6  0 0 0.4 0 0.6  0 0 0 1 0" result="tube-core"/>
-                                <feMerge>
-                                    <feMergeNode in="glow-wide"/>
-                                    <feMergeNode in="glow-near"/>
-                                    <feMergeNode in="glow-near"/>
-                                    <feMergeNode in="tube-core"/>
-                                </feMerge>
-                            </filter>
-                        </defs>
-                        <g class="tube tube--frame">
-                            <rect x="18" y="18" width="384" height="524" rx="36"/>
-                        </g>
-                        <g class="sign-letters">
-                            <text class="sign-letter" x="346" y="80">喫</text>
-                            <text class="sign-letter" x="346" y="122">茶</text>
-                            <text class="sign-letter sign-letter--dead" x="346" y="164">ル</text>
-                            <text class="sign-letter" x="346" y="206">ナ</text>
-                        </g>
-                    </svg>
-
-                    <!-- 立ち絵（本体は「準備中」の札。点灯した札と消えた毛先を上に重ねる） -->
-                    <div class="tomori-figure">
-                        <img class="tomori-body" src="assets/img/tomori.webp" srcset="assets/img/tomori-600.webp 600w, assets/img/tomori.webp 1000w" sizes="(min-width: 960px) 520px, 80vw" width="1000" height="2050" fetchpriority="high" alt="常夜ともりの立ち絵。内側がピンクとシアンに光る青黒いショートボブの少女が、クリームソーダを掲げて八重歯をのぞかせている。純喫茶の制服に透けるジャケットをはおり、頭には札型のヘアピン、腰からは光る電源コードのしっぽが伸びている。">
-                        <img class="tomori-pin" src="assets/img/tomori-pin.webp" width="242" height="215" alt="">
-                        <img class="tomori-tip" src="assets/img/tomori-tip.webp" width="152" height="250" alt="">
-                    </div>
-                </figure>
             </div>
 
-            <a class="scroll-cue" href="#story">
-                <span>Scroll</span>
-                <span class="scroll-cue-line" aria-hidden="true"></span>
-            </a>
+            <div class="hero-copy">
+                <p class="hero-catch">今夜も、営業中。</p>
+                <p class="hero-lead">純喫茶のネオン看板に宿った付喪神。深夜0時から朝5時まで、ネットの片隅で店を開けてます。</p>
+                <div class="hero-links">
+                    <button class="button button--pink" type="button" data-soon="YouTubeチャンネル">YouTube</button>
+                    <button class="button button--ink" type="button" data-soon="Xアカウント">X</button>
+                </div>
+            </div>
+
+            <!-- 営業状況の札（JSTで切り替わる） -->
+            <div class="shop-sign" id="shop-sign" data-state="closed">
+                <p class="shop-sign-state" id="shop-sign-state">準備中</p>
+                <p class="shop-sign-next"><span>次の配信</span><strong id="next-time">毎週 月・水・金・日</strong><span id="next-name">深夜に開店</span></p>
+            </div>
+
+            <p class="hero-sticker" aria-hidden="true"><span>個人勢</span><small>since 2026</small></p>
         </section>
 
-        <!-- ストーリー -->
-        <section class="story" id="story" aria-labelledby="story-title">
-            <div class="section-head">
-                <p class="section-num" aria-hidden="true">01</p>
-                <h2 class="section-title" id="story-title">
-                    <span class="section-title-en">Story</span>
-                    <span class="section-title-ja">残光街のはなし</span>
-                </h2>
-            </div>
+        <!-- 流れる帯 -->
+        <div class="ticker" aria-hidden="true">
+            <p class="ticker-track"><span>いらっしゃい、今夜も営業中やで　🍒⚡　深夜0時開店　朝5時閉店　🍒⚡　クリームソーダ、冷えてます　🍒⚡　</span><span>いらっしゃい、今夜も営業中やで　🍒⚡　深夜0時開店　朝5時閉店　🍒⚡　クリームソーダ、冷えてます　🍒⚡　</span></p>
+        </div>
 
-            <div class="story-body">
-                <p class="story-giant" data-reveal aria-hidden="true">残光街</p>
+        <!-- ニュース -->
+        <section class="news" id="news" aria-labelledby="news-title">
+            <h2 class="section-title" id="news-title">News<span>お知らせ</span></h2>
+            <ul class="news-list">
+                <li class="news-item" data-reveal>
+                    <time datetime="2026-12-31">12.31</time>
+                    <span class="tag tag--pink">配信</span>
+                    <p>大みそかは年越し営業します。除夜の鐘のかわりに、看板を108回点滅させる予定です。</p>
+                </li>
+                <li class="news-item" data-reveal>
+                    <time datetime="2026-12-20">12.20</time>
+                    <span class="tag tag--cyan">音楽</span>
+                    <p>オリジナル曲「メロンソーダは消えない」を公開しました。</p>
+                </li>
+                <li class="news-item" data-reveal>
+                    <time datetime="2026-12-12">12.12</time>
+                    <span class="tag tag--green">お店</span>
+                    <p>公式サイトがオープンしました。二次創作のガイドラインもまとめています。</p>
+                </li>
+            </ul>
+        </section>
 
-                <div class="story-chapter" data-reveal>
-                    <p class="story-year">1974 — 2024</p>
-                    <h3 class="story-heading">五十年、路地を見下ろしていた。</h3>
-                    <p>
-                        大阪・阿倍野の、細い路地。純喫茶「ルナ」の袖看板は、半世紀のあいだ毎晩そこで灯っていました。<br>
-                        終電を逃した学生。雨宿りの恋人たち。閉店まで粘る、名前も知らない常連さん。<br>
-                        看板はぜんぶ見ていました。見ているうちに、いつのまにか「誰か」になっていました。
-                    </p>
-                </div>
-
-                <div class="story-chapter story-chapter--right" data-reveal>
-                    <p class="story-year">2024</p>
-                    <h3 class="story-heading">そして、スイッチが切られた。</h3>
-                    <p>
-                        マスターの引退で、ルナは閉店。看板は取り外され、最後の夜にコンセントが抜かれました。<br>
-                        暗くなる直前、看板は思いました。「あ、まだ言うてへん。いつもありがとうって」
-                    </p>
-                </div>
-
-                <div class="story-chapter" data-reveal>
-                    <p class="story-year">2026</p>
-                    <h3 class="story-heading">灯りたちの、終着駅。</h3>
-                    <p>
-                        目を覚ますと、そこはネットワークの片隅にある街「残光街」。<br>
-                        撤去された看板、消された街灯、捨てられたブラウン管——役目を終えた灯りたちが、毎晩0時から5時までだけ、もう一度光る場所です。
-                    </p>
-                    <p>
-                        ここでは、灯りは<strong>誰かに見てもらうこと</strong>で光っていられます。<br>
-                        だから彼女は、店を開けることにしました。「純喫茶ルナ　電脳支店」。<br>
-                        今度は、ちゃんと「ありがとう」を言えるように。
-                    </p>
-                </div>
-
-                <blockquote class="story-quote" data-reveal>
-                    <p>あんたが見てくれてる間は、<br>あたし、消えへんから。</p>
-                    <cite>— 常夜ともり</cite>
-                </blockquote>
-            </div>
+        <!-- スケジュール -->
+        <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+            <h2 class="section-title" id="schedule-title">Schedule<span>今週のおしながき</span></h2>
+            <ul class="menu-list">
+                <li class="menu-item" data-day="1" data-start="24:30" data-name="閉店後のネオン" data-reveal>
+                    <span class="menu-day">月</span>
+                    <div class="menu-detail">
+                        <h3 class="menu-name">閉店後のネオン</h3>
+                        <p class="menu-desc">雑談。お便りコーナー「常連さんの独り言」</p>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-time">24:30</span>
+                </li>
+                <li class="menu-item" data-day="3" data-start="25:00" data-name="ブラウン管ナイト" data-reveal>
+                    <span class="menu-day">水</span>
+                    <div class="menu-detail">
+                        <h3 class="menu-name">ブラウン管ナイト</h3>
+                        <p class="menu-desc">レトロゲーム実況</p>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-time">25:00</span>
+                </li>
+                <li class="menu-item" data-day="5" data-start="24:00" data-name="ネオン・バラッド" data-reveal>
+                    <span class="menu-day">金</span>
+                    <div class="menu-detail">
+                        <h3 class="menu-name">ネオン・バラッド</h3>
+                        <p class="menu-desc">歌枠。昭和歌謡とシティポップのリクエスト営業</p>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-time">24:00</span>
+                </li>
+                <li class="menu-item" data-day="0" data-start="26:00" data-name="夜明けまで耐久" data-reveal>
+                    <span class="menu-day">日</span>
+                    <div class="menu-detail">
+                        <h3 class="menu-name">夜明けまで耐久</h3>
+                        <p class="menu-desc">苦手な朝に挑む耐久配信。だいたい4時半に負ける</p>
+                    </div>
+                    <span class="menu-leader" aria-hidden="true"></span>
+                    <span class="menu-time">26:00</span>
+                </li>
+            </ul>
+            <p class="schedule-note">24:30は翌日の午前0時30分です。お休みや時間の変更はXでお知らせします。</p>
         </section>
 
         <!-- プロフィール -->
-        <section class="profile" id="profile" aria-labelledby="profile-title">
-            <div class="section-head">
-                <p class="section-num" aria-hidden="true">02</p>
-                <h2 class="section-title" id="profile-title">
-                    <span class="section-title-en">Profile</span>
-                    <span class="section-title-ja">看板娘のプロフィール</span>
-                </h2>
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="about-figure" aria-hidden="true">
+                <img src="assets/img/tomori.webp" width="1000" height="2050" loading="lazy" alt="">
             </div>
-
-            <div class="bento">
-                <article class="bento-card bento-card--name" data-reveal>
-                    <p class="bento-label">Name</p>
-                    <p class="bento-name">常夜ともり</p>
-                    <p class="bento-name-en">Tokoyo Tomori</p>
-                    <p class="bento-text">純喫茶「ルナ」の袖看板に宿った、ネオン管の付喪神。ゆるい関西弁で、深夜の常連さんをもてなします。名前は、朝まで消えない「常夜灯」から。</p>
-                </article>
-
-                <article class="bento-card bento-card--stat" data-reveal>
-                    <p class="bento-label">点灯年数</p>
-                    <p class="bento-stat"><span class="count-up" data-count="52">52</span><small>年目</small></p>
-                    <p class="bento-text">1974年7月18日 初点灯</p>
-                </article>
-
-                <article class="bento-card bento-card--stat" data-reveal>
-                    <p class="bento-label">身長</p>
-                    <p class="bento-stat"><span class="count-up" data-count="158">158</span><small>cm</small></p>
-                    <p class="bento-text">看板時代は 180 × 45cm</p>
-                </article>
-
-                <article class="bento-card bento-card--like" data-reveal>
-                    <p class="bento-label">Like</p>
-                    <ul class="bento-tags">
-                        <li>深夜</li>
-                        <li>クリームソーダ</li>
-                        <li>雨上がりのアスファルトに映る自分</li>
-                        <li>常連の蛾</li>
-                    </ul>
-                </article>
-
-                <article class="bento-card bento-card--dislike" data-reveal>
-                    <p class="bento-label">Dislike</p>
-                    <ul class="bento-tags bento-tags--dim">
-                        <li>朝</li>
-                        <li>ブレーカー</li>
-                        <li>LED（光がまっすぐすぎる）</li>
-                    </ul>
-                </article>
-
-                <article class="bento-card bento-card--voice" data-reveal>
-                    <p class="bento-label">Greeting</p>
-                    <p class="bento-voice">「いらっしゃい、<br>今夜も営業中やで」</p>
-                    <p class="bento-text">一人称は「あたし」。語尾に「知らんけど」がつきがち。</p>
-                </article>
-
-                <article class="bento-card bento-card--skill" data-reveal>
-                    <p class="bento-label">特技</p>
-                    <p class="bento-skill">
-                        <span class="skill-word">喫茶ルナ</span>
-                        <span class="skill-arrow" aria-hidden="true">→</span>
-                        <span class="skill-word"><span class="skill-off">喫</span>茶ルナ</span>
-                    </p>
-                    <p class="bento-text">文字の一部だけを消して、別の言葉にすること。</p>
-                </article>
-
-                <article class="bento-card bento-card--fan" data-reveal>
-                    <p class="bento-label">Fan name</p>
-                    <p class="bento-fan">常連さん</p>
-                    <p class="bento-mark" aria-label="推しマーク：さくらんぼと稲妻">🍒⚡</p>
-                </article>
-
-                <article class="bento-card bento-card--weak" data-reveal>
-                    <p class="bento-label">弱点</p>
-                    <p class="bento-text bento-text--lg">興奮すると接触不良で、<span class="glitch-word">毛先がチカチカ</span>する。</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- デザイン -->
-        <section class="design" id="design" aria-labelledby="design-title">
-            <div class="section-head">
-                <p class="section-num" aria-hidden="true">03</p>
-                <h2 class="section-title" id="design-title">
-                    <span class="section-title-en">Design</span>
-                    <span class="section-title-ja">立ち絵のひみつ</span>
-                </h2>
-            </div>
-
-            <div class="design-layout">
-                <ol class="design-parts">
-                    <li class="design-part" data-reveal data-highlight="hair">
-                        <button type="button" class="design-part-button">
-                            <span class="design-part-num">01</span>
-                            <span class="design-part-name">灯るインナーカラー</span>
-                            <span class="design-part-text">夜空色のショートボブの内側に、ピンクとシアンのネオン管。シアンの毛先だけ接触不良で、ときどき消えます。</span>
-                        </button>
-                    </li>
-                    <li class="design-part" data-reveal data-highlight="hairpin">
-                        <button type="button" class="design-part-button">
-                            <span class="design-part-num">02</span>
-                            <span class="design-part-name">「営業中」のヘアピン</span>
-                            <span class="design-part-text">お店の札がモチーフの小さな電飾看板。配信していない時間は灯りが落ちて「準備中」に変わります。</span>
-                        </button>
-                    </li>
-                    <li class="design-part" data-reveal data-highlight="collar">
-                        <button type="button" class="design-part-button">
-                            <span class="design-part-num">03</span>
-                            <span class="design-part-name">純喫茶の制服と、透けるジャケット</span>
-                            <span class="design-part-text">白い大きな襟に赤いリボン、黒のベストと白いエプロン。二代目マスターの奥さんの制服に、残光街で見つけたジャケットを重ねています。</span>
-                        </button>
-                    </li>
-                    <li class="design-part" data-reveal data-highlight="glass">
-                        <button type="button" class="design-part-button">
-                            <span class="design-part-num">04</span>
-                            <span class="design-part-name">クリームソーダ</span>
-                            <span class="design-part-text">ルナの看板メニュー。てっぺんのさくらんぼは推しマークにもなっています。</span>
-                        </button>
-                    </li>
-                    <li class="design-part" data-reveal data-highlight="cord">
-                        <button type="button" class="design-part-button">
-                            <span class="design-part-num">05</span>
-                            <span class="design-part-name">電源コードのしっぽ</span>
-                            <span class="design-part-text">最後の夜に抜かれたプラグ。本人いわく「もう二度と抜かせへん」。</span>
-                        </button>
-                    </li>
-                    <li class="design-part" data-reveal data-highlight="shoes">
-                        <button type="button" class="design-part-button">
-                            <span class="design-part-num">06</span>
-                            <span class="design-part-name">ネオン底のスニーカー</span>
-                            <span class="design-part-text">五十年ぶら下がっていたぶん、いまは自分の足で歩きたい。水たまりを踏むと、路地がピンクとシアンに染まります。</span>
-                        </button>
-                    </li>
-                </ol>
-
-                <div class="palette" data-reveal>
-                    <h3 class="palette-title">Color Palette</h3>
-                    <p class="palette-note">クリックでカラーコードをコピーできます。</p>
-                    <ul class="palette-list">
-                        <li><button type="button" class="swatch" data-color="#ff4fa3" style="--swatch: #ff4fa3;"><span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">ネオンピンク</span><span class="swatch-hex">#FF4FA3</span></button></li>
-                        <li><button type="button" class="swatch" data-color="#43f0ff" style="--swatch: #43f0ff;"><span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">ネオンシアン</span><span class="swatch-hex">#43F0FF</span></button></li>
-                        <li><button type="button" class="swatch" data-color="#ffc861" style="--swatch: #ffc861;"><span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">アンバー</span><span class="swatch-hex">#FFC861</span></button></li>
-                        <li><button type="button" class="swatch" data-color="#5dff9b" style="--swatch: #5dff9b;"><span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">ソーダグリーン</span><span class="swatch-hex">#5DFF9B</span></button></li>
-                        <li><button type="button" class="swatch" data-color="#ff4757" style="--swatch: #ff4757;"><span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">チェリーレッド</span><span class="swatch-hex">#FF4757</span></button></li>
-                        <li><button type="button" class="swatch" data-color="#0b0a1a" style="--swatch: #0b0a1a;"><span class="swatch-chip" aria-hidden="true"></span><span class="swatch-name">宵闇</span><span class="swatch-hex">#0B0A1A</span></button></li>
-                    </ul>
-                    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+            <div class="about-body">
+                <h2 class="section-title" id="about-title">About<span>看板娘のこと</span></h2>
+                <p class="about-lead">見てくれてる間は、<br>あたし、消えへんから。</p>
+                <div class="about-text">
+                    <p>1974年から大阪・阿倍野の路地で灯っていた、純喫茶「ルナ」のネオン看板。その看板に宿った付喪神が、常夜ともりです。</p>
+                    <p>2024年に店が閉まり、一度は消えた灯り。2026年、ネットの片隅で目を覚まし、「純喫茶ルナ　電脳支店」を開けました。最後の夜に言えなかった「ありがとう」を、今度はちゃんと言うために。</p>
                 </div>
+                <dl class="receipt" data-reveal>
+                    <div><dt>名前</dt><dd>常夜ともり（とこよ・ともり）</dd></div>
+                    <div><dt>誕生日</dt><dd>7月18日（初点灯の日）</dd></div>
+                    <div><dt>身長</dt><dd>158cm</dd></div>
+                    <div><dt>好き</dt><dd>深夜、クリームソーダ、雨上がり</dd></div>
+                    <div><dt>苦手</dt><dd>朝、ブレーカー、まぶしいLED</dd></div>
+                    <div><dt>特技</dt><dd>文字を一部だけ消して別の言葉にする</dd></div>
+                    <div><dt>ファンネーム</dt><dd>常連さん</dd></div>
+                    <div><dt>推しマーク</dt><dd>🍒⚡</dd></div>
+                </dl>
             </div>
         </section>
 
-        <!-- 配信メニュー -->
-        <section class="menu" id="menu" aria-labelledby="menu-title">
-            <div class="section-head">
-                <p class="section-num" aria-hidden="true">04</p>
-                <h2 class="section-title" id="menu-title">
-                    <span class="section-title-en">Menu</span>
-                    <span class="section-title-ja">本日のおしながき</span>
-                </h2>
-            </div>
+        <!-- 動画 -->
+        <section class="movie" id="movie" aria-labelledby="movie-title">
+            <h2 class="section-title" id="movie-title">Movie<span>まずはこの4本</span></h2>
+            <ul class="movie-list">
+                <li class="movie-item movie-item--main" data-reveal>
+                    <button type="button" data-soon="動画">
+                        <span class="movie-thumb movie-thumb--ink" aria-hidden="true"><span>メロンソーダは<br>消えない</span></span>
+                        <span class="movie-name">メロンソーダは消えない</span>
+                        <span class="movie-meta">オリジナル曲</span>
+                    </button>
+                </li>
+                <li class="movie-item" data-reveal>
+                    <button type="button" data-soon="動画">
+                        <span class="movie-thumb movie-thumb--pink" aria-hidden="true"><span>昭和<br>しばり</span></span>
+                        <span class="movie-name">昭和しばりで朝まで歌う</span>
+                        <span class="movie-meta">歌枠</span>
+                    </button>
+                </li>
+                <li class="movie-item" data-reveal>
+                    <button type="button" data-soon="動画">
+                        <span class="movie-thumb movie-thumb--cyan" aria-hidden="true"><span>「茶」<br>だけ消えた</span></span>
+                        <span class="movie-name">半年間「喫　ルナ」だった話</span>
+                        <span class="movie-meta">雑談の切り抜き</span>
+                    </button>
+                </li>
+                <li class="movie-item" data-reveal>
+                    <button type="button" data-soon="動画">
+                        <span class="movie-thumb movie-thumb--green" aria-hidden="true"><span>4時半に<br>負ける</span></span>
+                        <span class="movie-name">夜明けまで耐久、また負ける</span>
+                        <span class="movie-meta">耐久配信</span>
+                    </button>
+                </li>
+            </ul>
+        </section>
 
-            <div class="menu-board" data-reveal>
-                <p class="menu-board-head">
-                    <span class="menu-board-shop">純喫茶ルナ　電脳支店</span>
-                    <span class="menu-board-hours">営業時間　毎晩 0:00 — 5:00（残光街時間）</span>
-                </p>
-
-                <ul class="menu-list">
-                    <li class="menu-item" data-day="1">
-                        <span class="menu-day">月</span>
-                        <div class="menu-detail">
-                            <h3 class="menu-name">閉店後のネオン</h3>
-                            <p class="menu-desc">深夜の雑談。お便りコーナー「常連さんの独り言」</p>
-                        </div>
-                        <span class="menu-leader" aria-hidden="true"></span>
-                        <span class="menu-time">24:30〜</span>
-                    </li>
-                    <li class="menu-item" data-day="3">
-                        <span class="menu-day">水</span>
-                        <div class="menu-detail">
-                            <h3 class="menu-name">ブラウン管ナイト</h3>
-                            <p class="menu-desc">レトロゲーム実況。たまに残光街の住人がゲスト出演</p>
-                        </div>
-                        <span class="menu-leader" aria-hidden="true"></span>
-                        <span class="menu-time">25:00〜</span>
-                    </li>
-                    <li class="menu-item" data-day="5">
-                        <span class="menu-day">金</span>
-                        <div class="menu-detail">
-                            <h3 class="menu-name">ネオン・バラッド</h3>
-                            <p class="menu-desc">歌枠。昭和歌謡とシティポップ中心のリクエスト営業</p>
-                        </div>
-                        <span class="menu-leader" aria-hidden="true"></span>
-                        <span class="menu-time">24:00〜</span>
-                    </li>
-                    <li class="menu-item menu-item--special" data-day="0">
-                        <span class="menu-day">日</span>
-                        <div class="menu-detail">
-                            <h3 class="menu-name">夜明けまで耐久<span class="menu-badge">名物</span></h3>
-                            <p class="menu-desc">苦手な朝に挑む耐久配信。だいたい4時半ごろに負ける</p>
-                        </div>
-                        <span class="menu-leader" aria-hidden="true"></span>
-                        <span class="menu-time">26:00〜</span>
-                    </li>
-                </ul>
-
-                <div class="menu-tags">
-                    <p class="menu-tags-title">ハッシュタグ</p>
+        <!-- ファン向け -->
+        <section class="fans" id="fans" aria-labelledby="fans-title">
+            <h2 class="section-title" id="fans-title">For Fans<span>常連さんへ</span></h2>
+            <div class="fans-layout">
+                <div class="fans-tags">
+                    <h3 class="fans-heading">ハッシュタグ</h3>
+                    <dl>
+                        <div><dt>配信の感想</dt><dd>#ともり営業中</dd></div>
+                        <div><dt>ファンアート</dt><dd>#ともり画廊</dd></div>
+                        <div><dt>切り抜き</dt><dd>#ともりの切れ端</dd></div>
+                    </dl>
+                </div>
+                <div class="fans-guide">
+                    <h3 class="fans-heading">二次創作のおねがい</h3>
                     <ul>
-                        <li><span class="menu-tag-label">配信</span><span class="menu-tag">#ネオン営業中</span></li>
-                        <li><span class="menu-tag-label">ファンアート</span><span class="menu-tag">#ともり画廊</span></li>
-                        <li><span class="menu-tag-label">切り抜き</span><span class="menu-tag">#ともりの切れ端</span></li>
+                        <li>イラスト、漫画、小説、動画など、個人で楽しむ創作は大歓迎です。事前の連絡はいりません。</li>
+                        <li>切り抜きは、元の配信のURLを概要欄に書いてもらえたらうれしいです。</li>
+                        <li>公式と誤解される見せ方、誰かを傷つける内容、公式イラストの転載や販売はご遠慮ください。</li>
                     </ul>
+                </div>
+                <div class="fans-sheet">
+                    <img src="assets/img/tomori-600.webp" width="600" height="1230" loading="lazy" alt="常夜ともりの全身。黒のベストに白いエプロン、透けるジャケット、底が光るスニーカー。腰からシアンの電源コードが伸びている。">
+                    <div class="palette">
+                        <h3 class="fans-heading">ファンアート用カラー</h3>
+                        <p>押すとカラーコードをコピーできます。</p>
+                        <ul class="palette-list">
+                            <li><button type="button" class="swatch" data-color="#ff4fa3" style="--swatch: #ff4fa3;"><span>髪の内側（左）</span><span>#FF4FA3</span></button></li>
+                            <li><button type="button" class="swatch" data-color="#43f0ff" style="--swatch: #43f0ff;"><span>髪の内側（右）・コード</span><span>#43F0FF</span></button></li>
+                            <li><button type="button" class="swatch" data-color="#ffc861" style="--swatch: #ffc861;"><span>瞳</span><span>#FFC861</span></button></li>
+                            <li><button type="button" class="swatch" data-color="#3fd67a" style="--swatch: #3fd67a;"><span>クリームソーダ</span><span>#3FD67A</span></button></li>
+                            <li><button type="button" class="swatch" data-color="#e8364a" style="--swatch: #e8364a;"><span>リボン・さくらんぼ</span><span>#E8364A</span></button></li>
+                            <li><button type="button" class="swatch" data-color="#141a2e" style="--swatch: #141a2e;"><span>髪・スカート</span><span>#141A2E</span></button></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 年表 -->
-        <section class="history" id="history" aria-labelledby="history-title">
-            <div class="section-head">
-                <p class="section-num" aria-hidden="true">05</p>
-                <h2 class="section-title" id="history-title">
-                    <span class="section-title-en">History</span>
-                    <span class="section-title-ja">点灯の記録</span>
-                </h2>
-            </div>
-
-            <ol class="timeline">
-                <li class="timeline-item" data-reveal>
-                    <p class="timeline-year">1974</p>
-                    <p class="timeline-text">阿倍野に純喫茶「ルナ」開店。袖看板として初点灯。</p>
-                </li>
-                <li class="timeline-item" data-reveal>
-                    <p class="timeline-year">1989</p>
-                    <p class="timeline-text">「茶」の字が切れ、半年ほど「喫 ルナ」と光る。本人いわく「反抗期」。</p>
-                </li>
-                <li class="timeline-item" data-reveal>
-                    <p class="timeline-year">2003</p>
-                    <p class="timeline-text">二代目マスターが就任。ネオン管を一度だけ交換（本人いわく「整形」）。</p>
-                </li>
-                <li class="timeline-item timeline-item--dark" data-reveal>
-                    <p class="timeline-year">2024</p>
-                    <p class="timeline-text">閉店。看板が取り外され、最後の夜にコンセントが抜かれる。</p>
-                </li>
-                <li class="timeline-item timeline-item--now" data-reveal>
-                    <p class="timeline-year">2026</p>
-                    <p class="timeline-text">残光街で目を覚ます。「純喫茶ルナ　電脳支店」開店、初配信。</p>
-                </li>
-            </ol>
+        <!-- お問い合わせ -->
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <h2 class="section-title" id="contact-title">Contact<span>お仕事のご相談</span></h2>
+            <p class="contact-text">案件、イベント出演、歌唱、コラボのご相談を受け付けています。ひとりで活動しているので、お返事に数日いただくことがあります。</p>
+            <button class="button button--pink button--large" type="button" data-soon="お問い合わせ窓口">お仕事のご依頼</button>
         </section>
     </main>
 
     <!-- フッター -->
     <footer class="site-footer">
-        <p class="footer-sign">
-            <span class="footer-sign-main">本日の営業は終了しました</span>
-            <span class="footer-sign-sub">またのご来店を、お待ちしております。</span>
-        </p>
-        <p class="footer-note">※ 常夜ともりは架空のVTuberです。登場する人物・店舗・団体はすべてフィクションです。</p>
+        <p class="footer-name" aria-hidden="true">またのご来店を</p>
+        <p class="footer-note">常夜ともりは架空のVTuberです。登場する人物・店舗・団体・楽曲はすべてフィクションです。</p>
         <p class="copyright">&copy; 2019-2026 <a href="https://wwbwb.com">wwbwb.com</a></p>
     </footer>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
     <script src="assets/js/script.js"></script>
 </body>
