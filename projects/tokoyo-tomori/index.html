@@ -323,25 +323,28 @@
                 <!-- チャームポイント -->
                 <div class="charm">
                     <h3 class="about-heading">ここを見て！<span>7つのチャームポイント</span></h3>
-                    <div class="charm-figure">
-                        <img src="assets/img/tomori.webp" width="1000" height="2050" loading="lazy" alt="番号付きのともりの全身イラスト">
-                        <span class="charm-pin" style="--x: 63%; --y: 5.5%;" aria-hidden="true">1</span>
-                        <span class="charm-pin" style="--x: 65%; --y: 14.5%;" aria-hidden="true">2</span>
-                        <span class="charm-pin" style="--x: 18%; --y: 22%;" aria-hidden="true">3</span>
-                        <span class="charm-pin" style="--x: 82%; --y: 39%;" aria-hidden="true">4</span>
-                        <span class="charm-pin" style="--x: 37%; --y: 46%;" aria-hidden="true">5</span>
-                        <span class="charm-pin" style="--x: 73%; --y: 62%;" aria-hidden="true">6</span>
-                        <span class="charm-pin" style="--x: 66%; --y: 93%;" aria-hidden="true">7</span>
+                    <p class="charm-hint">気になるところを押してみて。</p>
+                    <div class="charm-stage" id="charm-stage">
+                        <div class="charm-figure">
+                            <img src="assets/img/tomori.webp" width="1000" height="2050" loading="lazy" alt="番号付きのともりの全身イラスト">
+                            <button class="charm-pin" type="button" style="--x: 0.63; --y: 5.5%;" data-area="55 2 72 9" aria-expanded="false" aria-controls="charm-1" aria-label="「営業中」のヘアピン">1</button>
+                            <button class="charm-pin" type="button" style="--x: 0.65; --y: 14.5%;" data-area="30 0 72 17" aria-expanded="false" aria-controls="charm-2" aria-label="ネオンのインナーカラー">2</button>
+                            <button class="charm-pin" type="button" style="--x: 0.18; --y: 22%;" data-area="8 10 29 29" aria-expanded="false" aria-controls="charm-3" aria-label="クリームソーダ">3</button>
+                            <button class="charm-pin" type="button" style="--x: 0.82; --y: 39%;" data-area="10 28 24 56, 62 23 97 58" aria-expanded="false" aria-controls="charm-4" aria-label="オーロラのジャケット">4</button>
+                            <button class="charm-pin" type="button" style="--x: 0.37; --y: 46%;" data-area="24 38 62 52, 37 17 62 56" aria-expanded="false" aria-controls="charm-5" aria-label="ルナの制服">5</button>
+                            <button class="charm-pin" type="button" style="--x: 0.73; --y: 62%;" data-area="5 56 35 70, 62 58 95 72" aria-expanded="false" aria-controls="charm-6" aria-label="電源コードのしっぽ">6</button>
+                            <button class="charm-pin" type="button" style="--x: 0.66; --y: 93%;" data-area="36 85 82 100" aria-expanded="false" aria-controls="charm-7" aria-label="光る厚底スニーカー">7</button>
+                        </div>
+                        <ol class="charm-list" aria-live="polite">
+                            <li id="charm-1" data-number="1"><h4>「営業中」のヘアピン</h4><p>配信中だけ緑に灯る、札の形の電飾。お店を閉めている間は「準備中」に変わる。</p></li>
+                            <li id="charm-2" data-number="2"><h4>ネオンのインナーカラー</h4><p>左がピンク、右がシアン。シアンの毛先は、たまに消える。</p></li>
+                            <li id="charm-3" data-number="3"><h4>クリームソーダ</h4><p>いつも手放さない看板メニュー。さくらんぼは最後まで残しておく派。</p></li>
+                            <li id="charm-4" data-number="4"><h4>オーロラのジャケット</h4><p>雨上がりのアスファルトの色。さくらんぼとコーヒーのチャーム付き。</p></li>
+                            <li id="charm-5" data-number="5"><h4>ルナの制服</h4><p>白い襟に赤いリボン、腰には白いエプロン。お店が閉まった今も、毎晩これを着る。</p></li>
+                            <li id="charm-6" data-number="6"><h4>電源コードのしっぽ</h4><p>うれしいと、ぴんと立つ。抜くと寝る。</p></li>
+                            <li id="charm-7" data-number="7"><h4>光る厚底スニーカー</h4><p>50年ずっと壁に付いていたので、歩けるのがうれしくて買った。</p></li>
+                        </ol>
                     </div>
-                    <ol class="charm-list">
-                        <li data-reveal><h4>「営業中」のヘアピン</h4><p>配信中だけ緑に灯る、札の形の電飾。お店を閉めている間は「準備中」に変わる。</p></li>
-                        <li data-reveal><h4>ネオンのインナーカラー</h4><p>左がピンク、右がシアン。シアンの毛先は、たまに消える。</p></li>
-                        <li data-reveal><h4>クリームソーダ</h4><p>いつも手放さない看板メニュー。さくらんぼは最後まで残しておく派。</p></li>
-                        <li data-reveal><h4>オーロラのジャケット</h4><p>雨上がりのアスファルトの色。さくらんぼとコーヒーのチャーム付き。</p></li>
-                        <li data-reveal><h4>ルナの制服</h4><p>白い襟に赤いリボン、腰には白いエプロン。お店が閉まった今も、毎晩これを着る。</p></li>
-                        <li data-reveal><h4>電源コードのしっぽ</h4><p>うれしいと、ぴんと立つ。抜くと寝る。</p></li>
-                        <li data-reveal><h4>光る厚底スニーカー</h4><p>50年ずっと壁に付いていたので、歩けるのがうれしくて買った。</p></li>
-                    </ol>
                 </div>
 
                 <!-- あゆみ -->

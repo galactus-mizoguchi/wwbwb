@@ -181,6 +181,71 @@
   });
 
   /* ------------------------------------------------------------------------
+     チャームポイント（番号か、その場所を押すと説明を出す）
+     ------------------------------------------------------------------------ */
+  const charmStage = document.getElementById('charm-stage');
+  const charmFigure = charmStage.querySelector('.charm-figure');
+  const charmPoints = [...charmStage.querySelectorAll('.charm-pin')].map((pin) => ({
+    pin,
+    note: document.getElementById(pin.getAttribute('aria-controls')),
+    // 反応する範囲。図の左上を0、右下を100とした「左 上 右 下」
+    areas: pin.dataset.area.split(',').map((area) => area.trim().split(' ').map(Number)),
+  }));
+
+  // 同じ場所をもう一度押すか、pointなしで呼ぶと閉じる
+  const openCharm = (point) => {
+    charmPoints.forEach((item) => {
+      const isOpen = item === point && !item.note.classList.contains('is-open');
+      item.note.classList.toggle('is-open', isOpen);
+      item.pin.setAttribute('aria-expanded', String(isOpen));
+    });
+  };
+
+  charmPoints.forEach((point, index) => {
+    const { pin, note } = point;
+    const x = pin.style.getPropertyValue('--x');
+    note.style.setProperty('--x', x);
+    note.style.setProperty('--y', pin.style.getPropertyValue('--y'));
+    note.classList.toggle('is-left', Number(x) < 0.5);
+
+    const nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.className = 'charm-next';
+    nextButton.textContent = 'つぎを見る';
+    nextButton.addEventListener('click', () => {
+      const next = charmPoints[(index + 1) % charmPoints.length];
+      openCharm(next);
+      next.pin.focus({ preventScroll: true });
+      next.note.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+    note.append(nextButton);
+  });
+
+  charmFigure.addEventListener('click', (event) => {
+    const pin = event.target.closest('.charm-pin');
+    const rect = charmFigure.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width * 100;
+    const y = (event.clientY - rect.top) / rect.height * 100;
+    openCharm(charmPoints.find((point) => (pin
+      ? point.pin === pin
+      : point.areas.some(([left, top, right, bottom]) => x >= left && x <= right && y >= top && y <= bottom))));
+  });
+
+  // 図と説明の外を押すか、Escキーで閉じる
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.charm-figure, .charm-list')) {
+      openCharm();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    const opened = charmPoints.find(({ note }) => note.classList.contains('is-open'));
+    if (event.key === 'Escape' && opened) {
+      openCharm();
+      opened.pin.focus({ preventScroll: true });
+    }
+  });
+
+  /* ------------------------------------------------------------------------
      動画（画面に入っている間だけ再生する）
      ------------------------------------------------------------------------ */
   const videos = document.querySelectorAll('video[data-autoplay]');

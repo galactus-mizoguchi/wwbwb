@@ -2214,11 +2214,34 @@ button {
   font-size: clamp(14px, 1.2vw, 18px);
 }
 
+.charm {
+  --figure-width: min(76vw, 340px);
+}
+
+/* 下のあきには、1番の説明が出る */
+.charm-hint {
+  margin: 28px 0 124px;
+  font-weight: 700;
+}
+
+/* JSが使えない環境では、番号を押す代わりに説明を一覧で見せる */
+.no-js .charm-hint {
+  display: none;
+}
+
+.charm-stage {
+  position: relative;
+}
+
 .charm-figure {
   position: relative;
-  align-self: start;
-  width: min(76vw, 340px);
+  width: var(--figure-width);
   margin: 0 auto 28px;
+}
+
+html:not(.no-js) .charm-figure {
+  margin-bottom: 0;
+  cursor: pointer;
 }
 
 .charm-pin,
@@ -2240,8 +2263,10 @@ button {
 .charm-pin {
   position: absolute;
   top: var(--y);
-  left: var(--x);
+  left: calc(var(--x) * 100%);
   margin: -17px 0 0 -17px;
+  padding: 0;
+  cursor: pointer;
   animation: pin 1.8s ease-in-out infinite;
 }
 
@@ -2251,12 +2276,25 @@ button {
   }
 }
 
+/* 指で押しやすいよう、見た目より広く反応させる */
+.charm-pin::after {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  content: "";
+}
+
+.charm-pin[aria-expanded="true"] {
+  background: #3ddc7a;
+  animation: none;
+  transform: scale(1.2);
+}
+
 .charm-list {
   display: grid;
   gap: 12px;
   margin: 0;
   padding: 0;
-  counter-reset: charm;
   list-style: none;
 }
 
@@ -2265,11 +2303,10 @@ button {
   padding: 14px 16px 14px 62px;
   background: var(--c-paper);
   border: 3px solid var(--c-ink);
-  counter-increment: charm;
 }
 
 .charm-list li::before {
-  content: counter(charm);
+  content: attr(data-number);
   position: absolute;
   top: 14px;
   left: 14px;
@@ -2285,6 +2322,78 @@ button {
 .charm-list p {
   font-size: 15px;
   line-height: 1.7;
+}
+
+/* 押した番号の説明を、吹き出しとして図に重ねる（--x と --y は番号の位置） */
+html:not(.no-js) .charm-list {
+  display: contents;
+}
+
+html:not(.no-js) .charm-list li {
+  --bubble-width: min(100%, 420px);
+
+  position: absolute;
+  top: calc(var(--y) + 34px);
+  left: calc(50% - var(--bubble-width) / 2);
+  z-index: 3;
+  display: none;
+  width: var(--bubble-width);
+  box-shadow: 6px 6px 0 var(--c-ink);
+}
+
+html:not(.no-js) .charm-list li.is-open {
+  display: block;
+  animation: charm-open 0.25s ease-out;
+}
+
+/* 図の上端と下端は、ほかの番号を隠さないよう上に出す */
+html:not(.no-js) .charm-list li:first-child,
+html:not(.no-js) .charm-list li:last-child {
+  top: auto;
+  bottom: calc(100% - var(--y) + 34px);
+}
+
+/* 番号へ伸びる線 */
+.charm-list li::after {
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% + (var(--x) - 0.5) * var(--figure-width) - 2px);
+  width: 4px;
+  height: 16px;
+  background: var(--c-ink);
+  content: "";
+}
+
+.no-js .charm-list li::after {
+  content: none;
+}
+
+.charm-list li:first-child::after,
+.charm-list li:last-child::after {
+  top: 100%;
+  bottom: auto;
+}
+
+.charm-next {
+  display: block;
+  min-height: 44px;
+  margin: 2px 0 -8px auto;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--c-ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@keyframes charm-open {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
 }
 
 /* 電球をつないだ年表 */
@@ -2426,7 +2535,7 @@ button {
   }
 
   .qa-list,
-  .charm-list {
+  .no-js .charm-list {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -2450,33 +2559,45 @@ button {
   }
 
   .charm {
-    display: grid;
-    grid-template-columns: 32vw 1fr;
-    grid-template-rows: auto 1fr;
-    gap: 0 5vw;
+    --figure-width: min(32vw, 520px);
   }
 
-  .charm-figure {
-    grid-row: 1 / span 2;
-    grid-column: 1;
-    width: 100%;
-    max-width: 520px;
-    margin: 0 auto;
+  .charm-hint {
+    margin: 0 0 32px;
   }
 
-  .charm .about-heading {
-    grid-row: 1;
-    grid-column: 2;
+  /* 説明は図の横に出し、番号まで横線でつなぐ */
+  html:not(.no-js) .charm-list li,
+  html:not(.no-js) .charm-list li:first-child,
+  html:not(.no-js) .charm-list li:last-child {
+    --bubble-width: min(50% - var(--figure-width) / 2 - 16px, 380px);
+
+    top: var(--y);
+    bottom: auto;
+    left: calc(50% + var(--figure-width) / 2);
+    translate: 0 -50%;
   }
 
-  .charm-list {
-    align-content: start;
-    grid-column: 2;
-    gap: 16px;
+  html:not(.no-js) .charm-list li.is-left {
+    right: calc(50% + var(--figure-width) / 2);
+    left: auto;
   }
 
-  .charm-list li:last-child {
-    grid-column: 1 / -1;
+  .charm-list li::after,
+  .charm-list li:first-child::after,
+  .charm-list li:last-child::after {
+    top: calc(50% - 2px);
+    right: 100%;
+    bottom: auto;
+    left: auto;
+    width: calc((1 - var(--x)) * var(--figure-width) - 18px);
+    height: 4px;
+  }
+
+  .charm-list li.is-left::after {
+    right: auto;
+    left: 100%;
+    width: calc(var(--x) * var(--figure-width) - 18px);
   }
 
   .history-list {
