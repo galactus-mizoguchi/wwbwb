@@ -200,21 +200,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     ヒーローの奥行きと泡、スクロールでのずらし
+     飾りの奥行き、泡、スクロールでのずらし
      ------------------------------------------------------------------------ */
-  const hero = document.querySelector('.hero');
+  const root = document.documentElement;
 
   document.querySelectorAll('[data-depth]').forEach((prop) => {
     prop.style.setProperty('--depth', prop.dataset.depth);
   });
 
   if (!prefersReducedMotion) {
-    hero.addEventListener('pointermove', (event) => {
+    document.addEventListener('pointermove', (event) => {
       if (event.pointerType === 'touch') {
         return;
       }
-      hero.style.setProperty('--mx', (event.clientX / window.innerWidth * 2 - 1).toFixed(3));
-      hero.style.setProperty('--my', (event.clientY / window.innerHeight * 2 - 1).toFixed(3));
+      root.style.setProperty('--mx', (event.clientX / window.innerWidth * 2 - 1).toFixed(3));
+      root.style.setProperty('--my', (event.clientY / window.innerHeight * 2 - 1).toFixed(3));
     });
 
     const bubbles = document.getElementById('bubbles');
@@ -227,6 +227,14 @@
       bubble.style.setProperty('--time', `${time}s`);
       bubble.style.setProperty('--delay', `${-Math.random() * time}s`);
       bubbles.append(bubble);
+    }
+
+    // 画面の外にある飾りは止めて、描画の負担を抑える
+    if ('IntersectionObserver' in window) {
+      const decoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => target.classList.toggle('is-offscreen', !isIntersecting));
+      }, { rootMargin: '100px 0px' });
+      document.querySelectorAll('.deco').forEach((section) => decoObserver.observe(section));
     }
 
     const shiftItems = [...document.querySelectorAll('[data-scroll-shift]')];
