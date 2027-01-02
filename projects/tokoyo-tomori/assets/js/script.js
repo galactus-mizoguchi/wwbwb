@@ -138,6 +138,118 @@
   });
 
   /* ------------------------------------------------------------------------
+     しゃべるミニともり
+     ------------------------------------------------------------------------ */
+  const heroChibi = document.getElementById('hero-chibi');
+  const heroChibiTalk = document.getElementById('hero-chibi-talk');
+  const CHIBI_LINES = [
+    'いらっしゃい！',
+    'クリームソーダ、飲んでく？',
+    '朝はあかん、溶けるから。',
+    'そこ、感電するで。',
+    'また押したな？',
+  ];
+  let chibiLine = 0;
+
+  heroChibi.addEventListener('click', () => {
+    chibiLine = (chibiLine + 1) % CHIBI_LINES.length;
+    heroChibiTalk.textContent = CHIBI_LINES[chibiLine];
+    // 連打しても毎回跳ねるよう、クラスを付け直す
+    heroChibi.classList.remove('is-jumping');
+    void heroChibi.offsetWidth;
+    heroChibi.classList.add('is-jumping');
+  });
+  heroChibi.addEventListener('animationend', () => heroChibi.classList.remove('is-jumping'));
+
+  /* ------------------------------------------------------------------------
+     表情の切り替え
+     ------------------------------------------------------------------------ */
+  const aboutFace = document.getElementById('about-face');
+  const aboutTalk = document.getElementById('about-talk');
+  const faceButtons = [...document.querySelectorAll('.face-button')];
+
+  faceButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      faceButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      aboutFace.src = button.querySelector('img').src;
+      aboutFace.alt = `ともりの表情：${button.textContent.trim()}`;
+      aboutTalk.textContent = button.dataset.line;
+      aboutFace.classList.remove('is-changed');
+      void aboutFace.offsetWidth;
+      aboutFace.classList.add('is-changed');
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     動画（画面に入っている間だけ再生する）
+     ------------------------------------------------------------------------ */
+  const videos = document.querySelectorAll('video[data-autoplay]');
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          // 自動再生が止められた場合は、静止画のまま見せる
+          target.play().catch(() => {});
+        } else {
+          target.pause();
+        }
+      });
+    }, { rootMargin: '120px 0px' });
+    videos.forEach((video) => videoObserver.observe(video));
+  }
+
+  /* ------------------------------------------------------------------------
+     ヒーローの奥行きと泡、スクロールでのずらし
+     ------------------------------------------------------------------------ */
+  const hero = document.querySelector('.hero');
+
+  document.querySelectorAll('[data-depth]').forEach((prop) => {
+    prop.style.setProperty('--depth', prop.dataset.depth);
+  });
+
+  if (!prefersReducedMotion) {
+    hero.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') {
+        return;
+      }
+      hero.style.setProperty('--mx', (event.clientX / window.innerWidth * 2 - 1).toFixed(3));
+      hero.style.setProperty('--my', (event.clientY / window.innerHeight * 2 - 1).toFixed(3));
+    });
+
+    const bubbles = document.getElementById('bubbles');
+    for (let i = 0; i < 16; i += 1) {
+      const bubble = document.createElement('span');
+      const time = 9 + Math.random() * 10;
+      bubble.className = 'bubble';
+      bubble.style.setProperty('--x', `${Math.random() * 100}%`);
+      bubble.style.setProperty('--size', `${10 + Math.random() * 34}px`);
+      bubble.style.setProperty('--time', `${time}s`);
+      bubble.style.setProperty('--delay', `${-Math.random() * time}s`);
+      bubbles.append(bubble);
+    }
+
+    const shiftItems = [...document.querySelectorAll('[data-scroll-shift]')];
+    let isTicking = false;
+    const updateShift = () => {
+      isTicking = false;
+      shiftItems.forEach((item) => {
+        const { top, height } = item.parentElement.getBoundingClientRect();
+        const progress = (top + height / 2 - window.innerHeight / 2) / window.innerHeight;
+        const ratio = Math.max(-1, Math.min(1, progress));
+        item.style.setProperty('--shift', (-ratio * Number(item.dataset.scrollShift)).toFixed(1));
+      });
+    };
+    window.addEventListener('scroll', () => {
+      if (!isTicking) {
+        isTicking = true;
+        window.requestAnimationFrame(updateShift);
+      }
+    }, { passive: true });
+    updateShift();
+  }
+
+  /* ------------------------------------------------------------------------
      スクロールで出現
      ------------------------------------------------------------------------ */
   const revealItems = document.querySelectorAll('[data-reveal]');
