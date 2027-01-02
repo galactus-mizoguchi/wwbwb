@@ -2365,7 +2365,7 @@ button {
   margin: 0 auto;
 }
 
-/* スマホでは横にめくる */
+/* スマホでは横にめくる。カードごとの出現アニメーションを付けると、めくるたびに上下へ揺れるので付けない */
 .qa-list {
   display: grid;
   grid-auto-columns: 82%;
@@ -2373,13 +2373,15 @@ button {
   gap: 18px;
   margin: 0 calc(var(--gutter) * -1);
   padding: 4px var(--gutter) 16px;
-  overflow-x: auto;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
   scroll-padding: 0 var(--gutter);
   scroll-snap-type: x mandatory;
 }
 
 .qa-item {
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .qa-item {
