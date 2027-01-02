@@ -1664,6 +1664,7 @@ button {
 .about {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   background: var(--c-pink);
 }
 
@@ -2154,6 +2155,371 @@ button {
   }
 }
 
+/* あいさつ（夜の看板） */
+.about-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting {
+  order: 1;
+  display: grid;
+  gap: 10px;
+  padding: 18px var(--gutter) 22px;
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.greeting dt {
+  color: var(--c-cyan);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.greeting dd {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.6vw, 26px);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   プロフィールの続き
+   -------------------------------------------------------------------------- */
+.about-more {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 72px;
+  min-width: 0;
+  padding: 0 var(--gutter) 88px;
+}
+
+.about-heading {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-bottom: 24px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3.6vw, 64px);
+  line-height: 1.35;
+}
+
+.about-heading span {
+  padding: 2px 14px;
+  background: var(--c-ink);
+  color: #fff;
+  font-family: var(--f-body);
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.charm-figure {
+  position: relative;
+  align-self: start;
+  width: min(76vw, 340px);
+  margin: 0 auto 28px;
+}
+
+.charm-pin,
+.charm-list li::before {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #ffc861;
+  border: 3px solid var(--c-ink);
+  border-radius: 50%;
+  color: var(--c-ink);
+  font-family: var(--f-label);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.charm-pin {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  margin: -17px 0 0 -17px;
+  animation: pin 1.8s ease-in-out infinite;
+}
+
+@keyframes pin {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.charm-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  counter-reset: charm;
+  list-style: none;
+}
+
+.charm-list li {
+  position: relative;
+  padding: 14px 16px 14px 62px;
+  background: var(--c-paper);
+  border: 3px solid var(--c-ink);
+  counter-increment: charm;
+}
+
+.charm-list li::before {
+  content: counter(charm);
+  position: absolute;
+  top: 14px;
+  left: 14px;
+}
+
+.charm-list h4 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.charm-list p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* 電球をつないだ年表 */
+.history-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list li {
+  position: relative;
+  padding: 0 0 28px 40px;
+  font-weight: 700;
+}
+
+.history-list li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9px;
+  border-left: 4px dotted var(--c-ink);
+}
+
+.history-list li::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  background: #ffc861;
+  border: 3px solid var(--c-ink);
+  border-radius: 50%;
+}
+
+/* 閉店した2024年だけ、灯りを消す */
+.history-list li:nth-child(4)::after {
+  background: var(--c-dim);
+}
+
+.history-list li:last-child {
+  padding-bottom: 0;
+}
+
+.history-list li:last-child::after {
+  background: var(--c-green);
+  box-shadow: 0 0 0 5px #fff;
+}
+
+.history-year {
+  display: block;
+  font-family: var(--f-label);
+  font-weight: 800;
+  font-size: clamp(32px, 3.4vw, 60px);
+  line-height: 1.1;
+}
+
+.town.board {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  color: var(--c-paper);
+}
+
+.town p + p {
+  margin-top: 1em;
+}
+
+.town .about-heading span {
+  background: var(--c-pink);
+  color: var(--c-ink);
+}
+
+.town-chibi {
+  width: min(46vw, 210px);
+  margin: 0 auto;
+}
+
+/* スマホでは横にめくる */
+.qa-list {
+  display: grid;
+  grid-auto-columns: 82%;
+  grid-auto-flow: column;
+  gap: 18px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 16px;
+  overflow-x: auto;
+  scroll-padding: 0 var(--gutter);
+  scroll-snap-type: x mandatory;
+}
+
+.qa-item {
+  scroll-snap-align: start;
+}
+
+.qa-item {
+  padding: 22px 22px 18px;
+}
+
+.qa-item dt {
+  padding-bottom: 10px;
+  border-bottom: 2px dotted var(--c-ink);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(19px, 1.5vw, 25px);
+  line-height: 1.5;
+}
+
+.qa-item dd {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.qa-item img {
+  width: 84px;
+  height: 84px;
+  background: var(--c-green);
+  border: 3px solid var(--c-ink);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+@media (min-width: 768px) {
+  .qa-list {
+    grid-auto-flow: row;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .qa-list,
+  .charm-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  /* 左の列の上のあきに、あいさつを置く */
+  .greeting {
+    order: 0;
+    align-self: center;
+    width: 36vw;
+    margin-bottom: auto;
+    padding: 1.5vw 2vw;
+    border: 2px solid var(--c-pink);
+    border-radius: 16px;
+    box-shadow: 0 0 0 4px var(--c-ink), 0 0 22px #fff;
+  }
+
+  .about-more {
+    gap: clamp(88px, 8vw, 140px);
+    padding: clamp(80px, 7vw, 120px) var(--gutter) clamp(100px, 9vw, 160px);
+  }
+
+  .charm {
+    display: grid;
+    grid-template-columns: 32vw 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0 5vw;
+  }
+
+  .charm-figure {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .charm .about-heading {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .charm-list {
+    align-content: start;
+    grid-column: 2;
+    gap: 16px;
+  }
+
+  .charm-list li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .history-list {
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 36px;
+  }
+
+  .history-list li {
+    padding: 40px 24px 0 0;
+  }
+
+  .history-list li::before {
+    top: 9px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    border-top: 4px dotted var(--c-ink);
+    border-left: 0;
+  }
+
+  .history-list li:last-child::before {
+    content: none;
+  }
+
+  .history-list li::after {
+    top: 0;
+  }
+
+  .town.board {
+    grid-template-columns: 22vw 1fr;
+    padding: 2vw 3vw;
+    align-items: center;
+    gap: 3vw;
+  }
+
+  .town-chibi {
+    width: 100%;
+  }
+
+  .qa-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
 /* タブレットでは、ミニともりがあいさつ文に重ならない高さにする */
 @media (min-width: 600px) and (max-width: 959px) {
   .hero-chibi {
@@ -2384,6 +2750,16 @@ button {
   opacity: 0.4;
 }
 
+/* 縦に長いので、回さずに全面へ敷く */
+.about .deco-rays {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 0;
+  animation: none;
+}
+
 .about-text {
   padding: 22px 24px;
 }
@@ -2484,7 +2860,6 @@ button {
   }
 
   /* 縦に長いので、回さずに全面へ敷く */
-  .about .deco-rays,
   .movie .deco-rays {
     inset: 0;
     width: auto;
